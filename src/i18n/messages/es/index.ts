@@ -1,4 +1,5 @@
 import { account } from "./account";
+import { accountDeletion } from "./account-deletion";
 import { accountSecurity } from "./account-security";
 import { appShell } from "./app-shell";
 import { assistant } from "./assistant";
@@ -11,6 +12,7 @@ import { routines } from "./routines";
 
 export const es = {
   account,
+  accountDeletion,
   accountSecurity,
   appShell,
   assistant,
