@@ -1,1 +1,53 @@
-This is the App to training better
+# FitApp
+
+Aplicación web adaptable (celular, tableta y computadora) para organizar entrenamientos: rutinas y ejercicios, progreso de cargas, calendario de clases, recordatorios, imágenes de rutinas en papel y un asistente de IA.
+
+> Estado: en desarrollo. La aplicación **no** fue sometida a una revisión de seguridad independiente y no debe considerarse lista para producción hasta completarla (ver [docs/SECURITY.md](docs/SECURITY.md)).
+
+## Tecnologías
+
+- [Next.js 16](https://nextjs.org) (App Router, Server Actions) + TypeScript + Tailwind CSS 4
+- [Supabase](https://supabase.com): Auth (correo, verificación, 2FA TOTP), Postgres con RLS y Storage privado
+- Zod para validación compartida entre cliente y servidor
+- Vitest (unidades) y pgTAP (políticas y funciones de la base)
+
+## Requisitos
+
+- Node.js 22 o superior
+- Docker Desktop (para Supabase local)
+
+## Puesta en marcha local
+
+```bash
+npm install
+npm run db:start          # levanta Supabase local (Postgres, Auth, Storage, Mailpit)
+cp .env.example .env.local
+npx supabase status       # copiá NEXT_PUBLIC_SUPABASE_URL, la clave publishable y la secreta a .env.local
+npm run db:reset          # aplica migraciones
+npm run dev               # http://localhost:3000
+```
+
+Los correos de verificación y recuperación se ven en Mailpit: http://127.0.0.1:54324.
+
+## Scripts
+
+| Script                                    | Qué hace                                                        |
+| ----------------------------------------- | --------------------------------------------------------------- |
+| `npm run dev`                             | Servidor de desarrollo                                          |
+| `npm run build` / `npm start`             | Compilación y servidor de producción                            |
+| `npm run lint` / `npm run typecheck`      | ESLint y TypeScript                                             |
+| `npm run format` / `npm run format:check` | Prettier                                                        |
+| `npm test`                                | Pruebas unitarias (Vitest)                                      |
+| `npm run db:test`                         | Pruebas de RLS y funciones SQL (pgTAP, requiere Supabase local) |
+| `npm run db:types`                        | Regenera `src/shared/supabase/database.types.ts`                |
+| `npm run verify`                          | Formato, lint, tipos, pruebas y build                           |
+
+## Documentación
+
+- [Arquitectura y modelo de datos](docs/ARCHITECTURE.md)
+- [Configuración de servicios externos](docs/SETUP.md)
+- [Seguridad y privacidad](docs/SECURITY.md)
+
+## Flujo de ramas
+
+`main` solo contiene el README. El trabajo se hace en `feature/<modulo>` (desde `develop`), se integra y prueba en `test`, y lo estable llega a `develop`.
