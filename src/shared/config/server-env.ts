@@ -28,3 +28,7 @@ export function requireServerSecret<Key extends keyof ServerEnv>(
   if (!value) throw new Error(`${MISSING_ENV_MESSAGE} (${String(key)})`);
   return value as NonNullable<ServerEnv[Key]>;
 }
+
+export function hasServerSecret(key: keyof ServerEnv): boolean {
+  return Boolean(getServerEnv()[key]);
+}

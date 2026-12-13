@@ -17,3 +17,6 @@ export const LABEL_CLASSES = "block text-sm font-medium text-foreground";
 export const HINT_CLASSES = "text-sm text-muted";
 export const ERROR_TEXT_CLASSES = "text-sm font-medium text-danger";
 export const CARD_CLASSES = "rounded-xl border border-border bg-surface p-4 shadow-sm sm:p-6";
+export const BADGE_CLASSES =
+  "inline-flex items-center rounded-full border border-border bg-background px-2.5 py-0.5 text-xs font-medium text-foreground";
+export const CHECKBOX_CLASSES = "size-5 rounded border-border accent-primary";
