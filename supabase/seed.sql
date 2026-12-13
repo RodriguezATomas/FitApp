@@ -1,0 +1,1 @@
+-- Sin datos semilla: cada persona crea su cuenta desde la aplicación.
