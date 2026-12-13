@@ -17,6 +17,18 @@ Navegador ──HTTPS──> Next.js (proxy: CSP + renovación de sesión)
 - **Validación**: los esquemas Zod de cada módulo se usan en el cliente (atributos HTML y mensajes) y se vuelven a aplicar en cada Server Action; la base agrega restricciones `CHECK`.
 - **CSP**: el `proxy` genera un nonce por solicitud. Por eso `cacheComponents` está desactivado y las vistas se renderizan de forma dinámica.
 
+## Flujos de cuenta
+
+| Flujo                       | Implementación                                                                                                                                                   |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Registro                    | `supabase.auth.signUp` desde el navegador; Supabase exige confirmar el correo antes de emitir una sesión                                                         |
+| Confirmación y recuperación | El correo apunta a `/auth/confirm?token_hash=…`; la verificación (`verifyOtp`) se ejecuta al tocar un botón, así los escáneres de enlaces no consumen el token   |
+| Ingreso                     | `signInWithPassword`; si el usuario tiene 2FA, se redirige a `/login/mfa` hasta alcanzar `aal2`                                                                  |
+| 2FA                         | TOTP (apps de autenticación). Alta con QR y clave manual; se recomienda un segundo dispositivo de respaldo                                                       |
+| Cambio de contraseña        | `updateUser`; si la sesión no es reciente, Supabase pide un código enviado por correo (`reauthenticate`)                                                         |
+| Sesiones                    | Cierre en este dispositivo o en todos (`signOut({ scope: "global" })`)                                                                                           |
+| Protección de rutas         | El `proxy` redirige de forma optimista; el layout privado vuelve a verificar con `requireUser` (sesión + `aal2` si corresponde) y RLS aplica la regla definitiva |
+
 ## Estructura de carpetas
 
 ```
@@ -38,9 +50,10 @@ docs/                  Arquitectura, configuración y seguridad
 
 Todas las tablas de usuario tienen `user_id → auth.users(id) on delete cascade`, RLS activado, políticas `select/insert/update/delete` limitadas a `auth.uid() = user_id` y una política **restrictiva** que exige `aal2` cuando el usuario tiene 2FA verificado (`public.mfa_requirement_met()`).
 
-| Tabla                                       | Propósito                                                                 |
-| ------------------------------------------- | ------------------------------------------------------------------------- |
-| `rate_limit_scopes` / `rate_limit_counters` | Límites de solicitudes por usuario y ámbito, configurados solo en la base |
+| Tabla                                       | Propósito                                                                                                                              |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `rate_limit_scopes` / `rate_limit_counters` | Límites de solicitudes por usuario y ámbito, configurados solo en la base                                                              |
+| `profiles`                                  | Nombre visible y zona horaria IANA (validada). Se crea con un trigger al registrarse; el usuario solo puede editar columnas permitidas |
 
 Las tablas de cada módulo se documentan en la sección correspondiente a medida que se incorporan.
 
