@@ -7,6 +7,7 @@ import {
   NEXT_PATH_PARAM,
   TURNSTILE_FRAME_ORIGIN,
 } from "@/modules/auth";
+import { ROUTINES_PROTECTED_PATHS, VIDEO_EMBED_ORIGINS } from "@/modules/routines";
 import { getPublicEnv } from "@/shared/config";
 import { REQUEST_PATH_HEADER_NAME } from "@/shared/routing";
 import {
@@ -18,11 +19,12 @@ import {
 } from "@/shared/security";
 import { refreshProxySession } from "@/shared/supabase/proxy-session";
 
+const MODULE_PROTECTED_PATHS: readonly string[] = [...ROUTINES_PROTECTED_PATHS];
+
 function getFrameSources(): string[] {
   const isCaptchaEnabled = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
-  return isCaptchaEnabled
-    ? [...TRUSTED_FRAME_SOURCES, TURNSTILE_FRAME_ORIGIN]
-    : [...TRUSTED_FRAME_SOURCES];
+  const frameSources = [...TRUSTED_FRAME_SOURCES, ...VIDEO_EMBED_ORIGINS];
+  return isCaptchaEnabled ? [...frameSources, TURNSTILE_FRAME_ORIGIN] : frameSources;
 }
 
 function redirectWithHeaders(
@@ -55,7 +57,7 @@ export async function proxy(request: NextRequest) {
   });
 
   // Redirección optimista: la autorización real ocurre en el servidor y en RLS.
-  if (!claims && isProtectedPath(pathname)) {
+  if (!claims && isProtectedPath(pathname, MODULE_PROTECTED_PATHS)) {
     const loginUrl = new URL(LOGIN_PATH, request.url);
     loginUrl.searchParams.set(NEXT_PATH_PARAM, `${pathname}${search}`);
     return redirectWithHeaders(loginUrl, response, contentSecurityPolicy);

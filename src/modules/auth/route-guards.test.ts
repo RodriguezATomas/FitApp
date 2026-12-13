@@ -8,6 +8,11 @@ describe("route guards", () => {
     expect(isProtectedPath("/login/mfa")).toBe(true);
   });
 
+  it("protege los prefijos adicionales de otros módulos", () => {
+    expect(isProtectedPath("/routines/123", ["/routines"])).toBe(true);
+    expect(isProtectedPath("/routines", [])).toBe(false);
+  });
+
   it("no confunde prefijos parecidos", () => {
     expect(isProtectedPath("/dashboarding")).toBe(false);
     expect(isProtectedPath("/")).toBe(false);

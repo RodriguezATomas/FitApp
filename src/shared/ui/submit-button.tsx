@@ -9,10 +9,19 @@ import type { ButtonVariant } from "./styles";
 interface SubmitButtonProps extends Omit<ComponentProps<"button">, "type"> {
   pendingLabel: string;
   variant?: ButtonVariant;
+  // Para formularios enviados con startTransition, donde useFormStatus no detecta el envío.
+  isPending?: boolean;
 }
 
-export function SubmitButton({ children, pendingLabel, disabled, ...props }: SubmitButtonProps) {
-  const { pending } = useFormStatus();
+export function SubmitButton({
+  children,
+  pendingLabel,
+  disabled,
+  isPending,
+  ...props
+}: SubmitButtonProps) {
+  const formStatus = useFormStatus();
+  const pending = isPending ?? formStatus.pending;
   return (
     <Button
       type="submit"

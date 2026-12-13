@@ -22,7 +22,7 @@ export const NEXT_PATH_PARAM = "next";
 
 export const GUEST_ONLY_PATHS: readonly string[] = [LOGIN_PATH, SIGNUP_PATH, FORGOT_PASSWORD_PATH];
 
-// Prefijos que requieren sesión; cada módulo agrega aquí sus rutas.
+// Prefijos propios de la cuenta que requieren sesión; el proxy suma los de cada módulo.
 export const PROTECTED_PATH_PREFIXES: readonly string[] = [
   DEFAULT_AUTHENTICATED_PATH,
   "/account",

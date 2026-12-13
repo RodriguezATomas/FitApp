@@ -3,6 +3,46 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      exercises: {
+        Row: {
+          created_at: string;
+          difficulty: Database["public"]["Enums"]["exercise_difficulty"] | null;
+          id: string;
+          muscle_groups: string[];
+          name: string;
+          notes: string | null;
+          updated_at: string;
+          user_id: string;
+          video_path: string | null;
+          video_url: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          difficulty?: Database["public"]["Enums"]["exercise_difficulty"] | null;
+          id?: string;
+          muscle_groups?: string[];
+          name: string;
+          notes?: string | null;
+          updated_at?: string;
+          user_id?: string;
+          video_path?: string | null;
+          video_url?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          difficulty?: Database["public"]["Enums"]["exercise_difficulty"] | null;
+          id?: string;
+          muscle_groups?: string[];
+          name?: string;
+          notes?: string | null;
+          updated_at?: string;
+          user_id?: string;
+          video_path?: string | null;
+          video_url?: string | null;
+        };
+        Relationships: [];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -80,6 +120,92 @@ export type Database = {
         };
         Relationships: [];
       };
+      routine_exercises: {
+        Row: {
+          created_at: string;
+          exercise_id: string;
+          id: string;
+          notes: string | null;
+          position: number;
+          repetitions: number | null;
+          rest_seconds: number | null;
+          routine_id: string;
+          sets: number | null;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          exercise_id: string;
+          id?: string;
+          notes?: string | null;
+          position?: number;
+          repetitions?: number | null;
+          rest_seconds?: number | null;
+          routine_id: string;
+          sets?: number | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          exercise_id?: string;
+          id?: string;
+          notes?: string | null;
+          position?: number;
+          repetitions?: number | null;
+          rest_seconds?: number | null;
+          routine_id?: string;
+          sets?: number | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "routine_exercises_exercise_id_user_id_fkey";
+            columns: ["exercise_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "exercises";
+            referencedColumns: ["id", "user_id"];
+          },
+          {
+            foreignKeyName: "routine_exercises_routine_id_user_id_fkey";
+            columns: ["routine_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "routines";
+            referencedColumns: ["id", "user_id"];
+          },
+        ];
+      };
+      routines: {
+        Row: {
+          created_at: string;
+          description: string | null;
+          id: string;
+          name: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          name: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          name?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -88,9 +214,13 @@ export type Database = {
       consume_rate_limit: { Args: { p_scope: string }; Returns: boolean };
       is_valid_time_zone: { Args: { p_time_zone: string }; Returns: boolean };
       mfa_requirement_met: { Args: Record<PropertyKey, never>; Returns: boolean };
+      reorder_routine_exercises: {
+        Args: { p_ordered_ids: string[]; p_routine_id: string };
+        Returns: undefined;
+      };
     };
     Enums: {
-      [_ in never]: never;
+      exercise_difficulty: "beginner" | "intermediate" | "advanced";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -201,6 +331,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      exercise_difficulty: ["beginner", "intermediate", "advanced"],
+    },
   },
 } as const;
