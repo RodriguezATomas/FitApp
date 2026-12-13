@@ -59,6 +59,7 @@ Todas las tablas de usuario tienen `user_id → auth.users(id) on delete cascade
 | `routine_exercises`                         | Ejercicios dentro de una rutina con series, repeticiones, descanso (segundos), notas y posición                                                     |
 | `exercise_logs`                             | Registros de progreso por ejercicio: fecha, peso opcional con su unidad (kg o lb), series, repeticiones y notas                                     |
 | `calendar_events`                           | Eventos del calendario: título, inicio y fin (instantes UTC), lugar, notas, estado (`pending`, `done`, `cancelled`), rutina opcional y recordatorio |
+| `paper_routines`                            | Imágenes de rutinas en papel: título, fecha y datos del archivo guardado (ancho, alto y tamaño). Los archivos viven en Storage                      |
 
 Las claves foráneas compuestas `(routine_id, user_id)` y `(exercise_id, user_id)` (también en `exercise_logs` y `calendar_events`) impiden mezclar filas de distintos usuarios aunque una política fallara. Las columnas `id`, `user_id` y `created_at` no se pueden actualizar.
 
@@ -99,6 +100,15 @@ Las claves foráneas compuestas `(routine_id, user_id)` y `(exercise_id, user_id
 - **Avisos del navegador**: opcionales. El permiso se pide solo al tocar "Activar avisos". Se muestran mediante un service worker mínimo (`public/sw.js`, solo maneja el clic en el aviso) mientras FitApp esté abierta en alguna pestaña. Para no repetirlos se usan la etiqueta del aviso y una lista local de avisos mostrados (`eventId:remind_at`).
 - **No implementado**: avisos con la app cerrada (Web Push). Requiere claves VAPID, guardar suscripciones, un emisor y un planificador; la interfaz no lo promete.
 
+### Rutinas en papel
+
+- **Subida**: una Server Action recibe la imagen (JPG, PNG o WebP de hasta 10 MB). El servidor vuelve a validar título, fecha, tipo y tamaño, consume el límite `paper_routine_upload` y verifica la firma real del archivo (los primeros bytes), no la extensión ni el tipo que declara el navegador.
+- **Procesamiento** (`image-processing.ts`, con `sharp`): decodifica la imagen con un tope de 50 megapíxeles, aplica la rotación de la cámara y genera dos WebP nuevos: la imagen (hasta 2560 px por lado) y una miniatura (480 px). Al volver a codificar se descartan los metadatos (EXIF, ubicación GPS, modelo del teléfono) y cualquier contenido que no sea la imagen.
+- **Almacenamiento**: bucket privado `paper-routines` (solo `image/webp`, 10 MB) en `<user_id>/<id>/image.webp` y `thumbnail.webp`. Las rutas las arma el servidor a partir del dueño y del ID. Sube los archivos con la clave secreta, porque los usuarios no tienen permiso de escritura en el bucket, y después crea la fila con la sesión del usuario; si algo falla, borra lo subido.
+- **Visualización**: miniaturas en una grilla paginada de a 24 y la imagen completa en el detalle, siempre con URLs firmadas de 1 hora generadas con la sesión del usuario. Se usan etiquetas `<img>` comunes porque `next/image` agrega estilos en línea que la CSP bloquea.
+- **Edición y borrado**: se pueden cambiar el título y la fecha. Al eliminar, primero se borran los dos archivos (con la sesión del usuario) y después la fila; si falla el borrado de archivos, la imagen sigue listada para reintentar y no quedan archivos huérfanos.
+- **Límite de envío**: `experimental.serverActions.bodySizeLimit` y `experimental.proxyClientMaxBodySize` se fijaron en 11 MB (`next.config.ts`) para admitir la imagen; aplican a todas las Server Actions.
+
 ## Decisiones
 
 | Decisión                                                                     | Motivo                                                                                                                                                |
@@ -112,4 +122,5 @@ Las claves foráneas compuestas `(routine_id, user_id)` y `(exercise_id, user_id
 | Sesión verificada con Auth en cada vista privada                             | Un usuario eliminado o una sesión cerrada en todos los dispositivos pierden el acceso al instante, a cambio de una consulta a Auth por solicitud      |
 | Eventos guardados como instantes UTC                                         | La hora de un evento no cambia si el usuario viaja o corrige su zona; la conversión y las reglas del horario de verano se resuelven en un solo lugar  |
 | Recordatorios dentro de la app, avisos del navegador solo con la app abierta | Funcionan sin servicios de envío ni credenciales extra; Web Push queda documentado como pendiente para no prometer avisos que no se pueden garantizar |
+| Imágenes reprocesadas en el servidor                                         | Garantiza que lo guardado es una imagen real, quita la ubicación y otros metadatos de las fotos y acota el tamaño guardado                            |
 | Formularios con `useActionState` + envío manual                              | Se valida con Zod en el cliente antes de llamar a la acción y no se pierde lo escrito si el servidor rechaza datos                                    |

@@ -15,12 +15,12 @@ export function AppHeader() {
         <Link href={DEFAULT_AUTHENTICATED_PATH} className="text-primary text-lg font-bold">
           {common.appName}
         </Link>
-        <nav aria-label={appShell.mainNavigationLabel} className="hidden md:block">
+        <nav aria-label={appShell.mainNavigationLabel} className="hidden lg:block">
           <NavLinks items={items} orientation="row" />
         </nav>
         <div className="flex items-center gap-2">
           <MobileMenu items={items} footer={<SignOutButton variant="ghost" />} />
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <SignOutButton variant="ghost" />
           </div>
         </div>

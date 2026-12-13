@@ -8,6 +8,7 @@ import {
   TURNSTILE_FRAME_ORIGIN,
 } from "@/modules/auth";
 import { CALENDAR_PROTECTED_PATHS } from "@/modules/calendar";
+import { PAPER_ROUTINES_PROTECTED_PATHS } from "@/modules/paper-routines";
 import { PROGRESS_PROTECTED_PATHS } from "@/modules/progress";
 import { ROUTINES_PROTECTED_PATHS, VIDEO_EMBED_ORIGINS } from "@/modules/routines";
 import { getPublicEnv } from "@/shared/config";
@@ -25,6 +26,7 @@ const MODULE_PROTECTED_PATHS: readonly string[] = [
   ...ROUTINES_PROTECTED_PATHS,
   ...PROGRESS_PROTECTED_PATHS,
   ...CALENDAR_PROTECTED_PATHS,
+  ...PAPER_ROUTINES_PROTECTED_PATHS,
 ];
 
 function getFrameSources(): string[] {

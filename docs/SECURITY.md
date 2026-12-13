@@ -52,6 +52,16 @@ Cabeceras fijas: ver `src/shared/security/constants.ts`. La CSP se arma en `src/
 - Avisos del navegador: el permiso se pide solo ante un clic. El aviso muestra el título del evento, que puede verse en la pantalla bloqueada según la configuración del sistema. El service worker no guarda datos ni hace solicitudes: solo enfoca o abre FitApp al tocar el aviso, y únicamente en rutas del mismo origen.
 - Los avisos no están garantizados: llegan solo con FitApp abierta, pueden demorarse hasta un minuto y dependen del permiso del navegador. Los recordatorios pendientes siempre se ven dentro de la app.
 
+## Rutinas en papel
+
+- Validación en el cliente y en el servidor: título, fecha (2000–2100), tipo declarado (JPG, PNG o WebP) y tamaño (10 MB). El servidor además verifica la firma real del archivo y lo decodifica con `sharp`: un archivo que no es imagen, está dañado o supera los 50 megapíxeles se rechaza sin guardarse.
+- Lo que se guarda es una imagen nueva en WebP, sin metadatos: se eliminan la ubicación GPS, la fecha y el modelo del dispositivo que suelen traer las fotos del teléfono.
+- Bucket privado con tipo (`image/webp`) y tamaño limitados en Storage. Los usuarios no pueden subir archivos directamente (sin política `insert`): solo el servidor, después de procesarlos. Pueden leer y borrar únicamente su carpeta, con la política restrictiva de 2FA.
+- Las imágenes se muestran con URLs firmadas de 1 hora, válidas solo para ese archivo. El navegador puede conservar en caché imágenes ya vistas en ese dispositivo hasta que la caché venza.
+- Límites: `paper_routine_upload` (20 subidas por hora) y `paper_routines_write` (300 cambios y bajas por hora).
+- Eliminación: se borran la imagen y la miniatura de Storage y luego el registro. Los respaldos de Supabase pueden conservar copias según su política de retención.
+- El límite de envío de 11 MB se aplica a todas las Server Actions, no solo a la subida. El servidor lee el cuerpo antes de verificar la sesión, por lo que los límites de tamaño y de solicitudes del proveedor de hosting siguen siendo necesarios.
+
 ## Datos almacenados
 
 | Dato                                                                          | Dónde                                                                  | Quién accede                                         |
@@ -62,6 +72,8 @@ Cabeceras fijas: ver `src/shared/security/constants.ts`. La CSP se arma en `src/
 | Registros de progreso (fecha, cargas, series, repeticiones, notas)            | `public.exercise_logs`                                                 | Solo el propio usuario (RLS)                         |
 | Videos explicativos subidos                                                   | Storage, bucket privado `exercise-videos` (`<user_id>/<exercise_id>/`) | Solo el propio usuario, mediante URLs firmadas       |
 | Eventos del calendario (título, horarios, lugar, notas, estado, recordatorio) | `public.calendar_events`                                               | Solo el propio usuario (RLS)                         |
+| Rutinas en papel: título, fecha, ancho, alto y tamaño                         | `public.paper_routines`                                                | Solo el propio usuario (RLS)                         |
+| Imágenes de rutinas en papel y sus miniaturas (WebP sin metadatos)            | Storage, bucket privado `paper-routines` (`<user_id>/<id>/`)           | Solo el propio usuario, mediante URLs firmadas       |
 | Avisos ya mostrados (ID del evento y hora del aviso, máximo 100)              | `localStorage` del navegador                                           | Solo ese navegador; se borra con los datos del sitio |
 
 ## Registro de errores
@@ -79,4 +91,5 @@ Los errores del servidor se registran sin contraseñas, tokens ni contenido de f
 - Los videos subidos no se transcodifican ni se analizan con antivirus: se verifica la firma del contenedor, no el contenido completo. Se sirven desde el dominio de Supabase Storage, no desde el de la app.
 - Si alguien pide una URL de subida y nunca termina el proceso, el archivo queda en su carpeta hasta que elimine el ejercicio. El límite de 10 solicitudes por hora acota ese uso.
 - Los avisos con FitApp cerrada (Web Push) no están implementados.
+- Las imágenes de rutinas no se analizan con antivirus: se aceptan solo después de decodificarlas y volver a codificarlas como WebP.
 - Cuando la página usa un estado de carga (`loading.tsx`), Next.js responde "no encontrado" con estado HTTP 200 y `noindex`; el contenido nunca se expone.

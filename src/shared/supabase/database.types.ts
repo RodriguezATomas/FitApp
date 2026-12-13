@@ -154,6 +154,43 @@ export type Database = {
         };
         Relationships: [];
       };
+      paper_routines: {
+        Row: {
+          created_at: string;
+          height: number;
+          id: string;
+          routine_date: string;
+          size_bytes: number;
+          title: string;
+          updated_at: string;
+          user_id: string;
+          width: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          height: number;
+          id?: string;
+          routine_date: string;
+          size_bytes: number;
+          title: string;
+          updated_at?: string;
+          user_id?: string;
+          width: number;
+        };
+        Update: {
+          created_at?: string;
+          height?: number;
+          id?: string;
+          routine_date?: string;
+          size_bytes?: number;
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+          width?: number;
+        };
+        Relationships: [];
+      };
       profiles: {
         Row: {
           created_at: string;
