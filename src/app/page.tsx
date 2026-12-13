@@ -1,7 +1,11 @@
 import { getMessages } from "@/i18n";
+import { DEFAULT_AUTHENTICATED_PATH, LOGIN_PATH, SIGNUP_PATH } from "@/modules/auth";
+import { getCurrentUser } from "@/modules/auth/server";
+import { ButtonLink } from "@/shared/ui";
 
-export default function LandingPage() {
-  const { common } = getMessages();
+export default async function LandingPage() {
+  const { common, appShell } = getMessages();
+  const user = await getCurrentUser();
   return (
     <main
       id="main-content"
@@ -12,6 +16,18 @@ export default function LandingPage() {
         {common.landingHeadline}
       </h1>
       <p className="text-muted mt-4 max-w-prose text-lg">{common.landingDescription}</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        {user ? (
+          <ButtonLink href={DEFAULT_AUTHENTICATED_PATH}>{appShell.landingGoToApp}</ButtonLink>
+        ) : (
+          <>
+            <ButtonLink href={SIGNUP_PATH}>{appShell.landingSignup}</ButtonLink>
+            <ButtonLink href={LOGIN_PATH} variant="secondary">
+              {appShell.landingLogin}
+            </ButtonLink>
+          </>
+        )}
+      </div>
     </main>
   );
 }
