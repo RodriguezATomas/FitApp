@@ -41,3 +41,10 @@ export async function requireUser(currentPath: string): Promise<CurrentUser> {
   if (await needsMfaChallenge()) redirect(`${MFA_CHALLENGE_PATH}${nextQuery}`);
   return user;
 }
+
+// Para Server Actions: devuelve el usuario solo si tiene sesión y cumplió la 2FA.
+export async function getAuthorizedUser(): Promise<CurrentUser | null> {
+  const user = await getCurrentUser();
+  if (!user || (await needsMfaChallenge())) return null;
+  return user;
+}

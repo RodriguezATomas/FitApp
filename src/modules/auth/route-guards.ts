@@ -1,7 +1,11 @@
 import { GUEST_ONLY_PATHS, PROTECTED_PATH_PREFIXES } from "./constants";
 
-export function isProtectedPath(pathname: string): boolean {
-  return PROTECTED_PATH_PREFIXES.some(
+// Los módulos con rutas privadas propias las pasan como prefijos adicionales.
+export function isProtectedPath(
+  pathname: string,
+  additionalPrefixes: readonly string[] = [],
+): boolean {
+  return [...PROTECTED_PATH_PREFIXES, ...additionalPrefixes].some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
   );
 }
