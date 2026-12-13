@@ -1,0 +1,51 @@
+# Corre las mismas verificaciones que se exigen antes de integrar (npm run verify y npm run db:test).
+name: CI
+
+on:
+  push:
+    branches: [develop, test]
+  pull_request:
+    branches: [develop, test]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Formato, lint, tipos, pruebas y build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Acciones fijadas por commit para que una etiqueta movida no cambie lo que se ejecuta.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
+
+  database:
+    name: Pruebas de la base (pgTAP)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      # La CLI de Supabase sale de devDependencies, con la misma versión que en local.
+      - run: npm ci
+      - name: Levantar Supabase local sin los servicios que las pruebas no usan
+        run: npx supabase start --exclude studio,mailpit,imgproxy,edge-runtime,postgres-meta
+      - run: npm run db:test
