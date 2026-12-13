@@ -12,7 +12,7 @@ Aplicación web adaptable (celular, tableta y computadora) para organizar entren
 | Rutinas y ejercicios (con videos por enlace o subidos)                                                      | Implementado                                              |
 | Progreso con gráfico accesible                                                                              | Implementado                                              |
 | Calendario (mes y semana) y recordatorios dentro de la app                                                  | Implementado; los avisos con la app cerrada (Web Push) no |
-| Imágenes de rutinas en papel                                                                                | Pendiente                                                 |
+| Imágenes de rutinas en papel (vista previa, título, fecha, almacenamiento privado)                          | Implementado                                              |
 | Asistente de IA y eliminación de cuenta                                                                     | Pendiente                                                 |
 
 ## Tecnologías
