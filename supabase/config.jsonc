@@ -228,7 +228,8 @@
 
     "rate_limit": {
       // Number of emails that can be sent per hour. Requires auth.email.smtp to be enabled.
-      "email_sent": 2,
+      // Con SMTP real, 2 por hora no alcanzan para probar registro, reenvío y recuperación.
+      "email_sent": 10,
       // Number of SMS messages that can be sent per hour. Requires auth.sms to be enabled.
       "sms_sent": 30,
       // Number of anonymous sign-ins that can be made per hour per IP address. Requires enable_anonymous_sign_ins = true.
@@ -271,16 +272,16 @@
       // Number of seconds before the email OTP expires (defaults to 1 hour).
       "otp_expiry": 3600,
 
-      // Use a production-ready SMTP server
-      // "smtp": {
-      //   "enabled": true,
-      //   "host": "smtp.sendgrid.net",
-      //   "port": 587,
-      //   "user": "apikey",
-      //   "pass": "env(SENDGRID_API_KEY)",
-      //   "admin_email": "admin@email.com",
-      //   "sender_name": "Admin"
-      // },
+      // SMTP real opcional: los datos salen de supabase/.env (ignorado por Git); con SMTP_ENABLED=false se usa Mailpit.
+      "smtp": {
+        "enabled": "env(SMTP_ENABLED)",
+        "host": "env(SMTP_HOST)",
+        "port": 587,
+        "user": "env(SMTP_USER)",
+        "pass": "env(SMTP_PASS)",
+        "admin_email": "env(SMTP_ADMIN_EMAIL)",
+        "sender_name": "FitApp",
+      },
 
       // Plantillas con token_hash: la verificación se confirma con un botón en /auth/confirm.
       "template": {

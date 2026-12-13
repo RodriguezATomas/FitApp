@@ -31,6 +31,7 @@ Aplicación web adaptable (celular, tableta y computadora) para organizar entren
 
 ```bash
 npm install
+cp supabase/.env.example supabase/.env   # configuración de la CLI de Supabase (correo por SMTP opcional)
 npm run db:start          # levanta Supabase local (Postgres, Auth, Storage, Mailpit)
 cp .env.example .env.local
 npx supabase status       # copiá NEXT_PUBLIC_SUPABASE_URL, la clave publishable y la secreta a .env.local
@@ -38,7 +39,7 @@ npm run db:reset          # aplica migraciones
 npm run dev               # http://localhost:3000
 ```
 
-Los correos de verificación y recuperación se ven en Mailpit: http://127.0.0.1:54324.
+Los correos de verificación y recuperación se ven en Mailpit: http://127.0.0.1:54324. Para recibirlos en tu casilla real (por ejemplo, Gmail), configurá SMTP en `supabase/.env` como indica [docs/SETUP.md](docs/SETUP.md#correos-reales-en-local-smtp).
 
 Para usar el asistente de IA, agregá `ANTHROPIC_API_KEY` a `.env.local` (ver [docs/SETUP.md](docs/SETUP.md#asistente-de-ia-anthropic)). Sin ella, el resto de la app funciona igual.
 

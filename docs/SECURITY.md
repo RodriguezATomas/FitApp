@@ -21,6 +21,7 @@ Cabeceras fijas: ver `src/shared/security/constants.ts`. La CSP se arma en `src/
 
 - Contraseñas: las gestiona Supabase Auth (hash bcrypt); la app nunca las guarda ni las registra. Mínimo 10 caracteres con letras y números, sin contraseñas comunes ni el usuario del correo; máximo 72 (límite de bcrypt).
 - Verificación de correo obligatoria antes del primer ingreso.
+- Correo saliente: en local va a Mailpit salvo que se configure un SMTP en `supabase/.env` (ignorado por Git). Con un SMTP real, ese proveedor (por ejemplo, Google) recibe la dirección y el contenido de cada correo, incluidos los enlaces de un solo uso.
 - 2FA TOTP opcional y recomendada. Si está activa, una política **restrictiva** en cada tabla exige `aal2`: una sesión que solo validó la contraseña no puede leer ni escribir datos.
 - Cambio de contraseña con reautenticación por correo cuando la sesión no es reciente.
 - Mensajes que no revelan si un correo está registrado (registro y recuperación).
