@@ -45,7 +45,7 @@ export function toActionErrorState(
     return errorState(getServiceErrorMessage("unexpected"));
   }
   if (error.reason && messagesByReason[error.reason]) {
-    return errorState(messagesByReason[error.reason]);
+    return { ...errorState(messagesByReason[error.reason]), reason: error.reason };
   }
   if (LOGGED_ERROR_CODES.includes(error.code)) logServerError(context, error);
   return errorState(getServiceErrorMessage(error.code));

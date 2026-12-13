@@ -38,6 +38,21 @@ La migración `20261213120200_routines.sql` crea el bucket privado `exercise-vid
 - Verificá en **Storage → Settings** que el límite global de tamaño de archivo del proyecto sea de al menos 50 MB (en el plan gratuito el máximo es 50 MB).
 - Para cambiar el límite, actualizá en conjunto `file_size_limit` del bucket (nueva migración) y `VIDEO_MAX_BYTES` / `VIDEO_MAX_MEGABYTES` en `src/modules/routines/constants.ts`.
 
+## Asistente de IA (Anthropic)
+
+1. Crear una clave en la consola de Anthropic (https://platform.claude.com → **API Keys**).
+2. Cargarla como `ANTHROPIC_API_KEY` en `.env.local` (local) o en el panel del hosting (producción). Nunca con prefijo `NEXT_PUBLIC_`.
+3. Recomendado: definir un límite de gasto mensual para la clave en la consola de Anthropic.
+4. Reiniciar el servidor. Sin la clave, la sección **Asistente** muestra que no está configurado.
+
+El modelo y los límites están en `src/modules/assistant/constants.ts` y en la migración `20261213120700_assistant.sql`.
+
+## Respaldos
+
+- Supabase en la nube hace respaldos automáticos según el plan contratado (diarios o con recuperación a un punto en el tiempo). Revisá en **Database → Backups** qué incluye tu plan y cuánto tiempo se conservan.
+- Los archivos de Storage (videos e imágenes) no forman parte del respaldo de la base: si los necesitás, configurá una copia aparte.
+- Si restaurás un respaldo, las cuentas eliminadas después de esa fecha vuelven a existir: borralas de nuevo desde **Authentication → Users**.
+
 ## Supabase Auth (producción)
 
 En **Authentication** del panel de Supabase:

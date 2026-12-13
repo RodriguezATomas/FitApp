@@ -62,19 +62,36 @@ Cabeceras fijas: ver `src/shared/security/constants.ts`. La CSP se arma en `src/
 - Eliminación: se borran la imagen y la miniatura de Storage y luego el registro. Los respaldos de Supabase pueden conservar copias según su política de retención.
 - El límite de envío de 11 MB se aplica a todas las Server Actions, no solo a la subida. El servidor lee el cuerpo antes de verificar la sesión, por lo que los límites de tamaño y de solicitudes del proveedor de hosting siguen siendo necesarios.
 
+## Asistente de IA
+
+- La clave de Anthropic solo existe en el servidor: no tiene prefijo `NEXT_PUBLIC_`, no está en el repositorio y el navegador nunca la recibe. La llamada al proveedor sale del servidor.
+- Abuso, volumen y costo: 15 consultas por hora y 40 por día por usuario; consultas de hasta 1000 caracteres; historial de hasta 3 intercambios y 8000 caracteres por mensaje; respuestas de hasta 4096 tokens; 60 s de espera. No hay un tope global de gasto en la app: configurá un límite de gasto para la clave en la consola de Anthropic.
+- Privacidad: antes de escribir se avisa que la consulta se envía a Anthropic y se pide no incluir datos personales ni de salud. Las rutinas solo se envían si la persona marca la casilla en esa consulta, con una explicación de qué campos salen. No se envían el correo, el nombre, las notas, el progreso, los eventos ni las imágenes, y FitApp no guarda las conversaciones.
+- Salud: las respuestas se etiquetan como generadas por IA, con el aviso de que pueden tener errores y no reemplazan a un profesional. Las instrucciones del modelo prohíben diagnósticos y tratamientos y piden derivar a un profesional cuando corresponde, pero un modelo puede no cumplirlas siempre.
+- Inyección de instrucciones: las rutinas se envían como datos entre etiquetas y sin los signos `<` y `>`; el historial lo valida el servidor (roles alternados, tamaño). Una persona solo puede alterar su propia conversación.
+- Las respuestas se muestran como texto plano escapado por React, nunca como HTML.
+- Los errores del proveedor se registran con su tipo y estado, sin la consulta ni la respuesta.
+
+## Respaldos, retención y eliminación de cuenta
+
+- Retención: los datos se guardan mientras exista la cuenta. No hay borrado automático por inactividad.
+- Eliminación de cuenta (**Cuenta → Datos y cuenta**): exige 2FA cumplida, un ingreso de hace menos de 15 minutos y escribir el correo. Se borran los videos y las imágenes de Storage, el usuario de Auth y, en cascada, todas sus filas y sesiones (verificado con pgTAP en `07_account_deletion_test.sql`).
+- Respaldos: los respaldos automáticos dependen del plan de Supabase y pueden conservar copias de una cuenta eliminada hasta que venzan. Restaurar un respaldo puede recuperar cuentas ya eliminadas: hay que volver a borrarlas después de restaurar. Ver [SETUP.md](SETUP.md#respaldos).
+
 ## Datos almacenados
 
-| Dato                                                                          | Dónde                                                                  | Quién accede                                         |
-| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------- |
-| Correo, hash de contraseña, factores 2FA, sesiones                            | `auth.*` (Supabase Auth)                                               | Solo Supabase Auth; la app usa la API de Auth        |
-| Nombre visible y zona horaria                                                 | `public.profiles`                                                      | Solo el propio usuario (RLS)                         |
-| Ejercicios, rutinas y su orden                                                | `public.exercises`, `public.routines`, `public.routine_exercises`      | Solo el propio usuario (RLS)                         |
-| Registros de progreso (fecha, cargas, series, repeticiones, notas)            | `public.exercise_logs`                                                 | Solo el propio usuario (RLS)                         |
-| Videos explicativos subidos                                                   | Storage, bucket privado `exercise-videos` (`<user_id>/<exercise_id>/`) | Solo el propio usuario, mediante URLs firmadas       |
-| Eventos del calendario (título, horarios, lugar, notas, estado, recordatorio) | `public.calendar_events`                                               | Solo el propio usuario (RLS)                         |
-| Rutinas en papel: título, fecha, ancho, alto y tamaño                         | `public.paper_routines`                                                | Solo el propio usuario (RLS)                         |
-| Imágenes de rutinas en papel y sus miniaturas (WebP sin metadatos)            | Storage, bucket privado `paper-routines` (`<user_id>/<id>/`)           | Solo el propio usuario, mediante URLs firmadas       |
-| Avisos ya mostrados (ID del evento y hora del aviso, máximo 100)              | `localStorage` del navegador                                           | Solo ese navegador; se borra con los datos del sitio |
+| Dato                                                                          | Dónde                                                                                | Quién accede                                                                |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| Correo, hash de contraseña, factores 2FA, sesiones                            | `auth.*` (Supabase Auth)                                                             | Solo Supabase Auth; la app usa la API de Auth                               |
+| Nombre visible y zona horaria                                                 | `public.profiles`                                                                    | Solo el propio usuario (RLS)                                                |
+| Ejercicios, rutinas y su orden                                                | `public.exercises`, `public.routines`, `public.routine_exercises`                    | Solo el propio usuario (RLS)                                                |
+| Registros de progreso (fecha, cargas, series, repeticiones, notas)            | `public.exercise_logs`                                                               | Solo el propio usuario (RLS)                                                |
+| Videos explicativos subidos                                                   | Storage, bucket privado `exercise-videos` (`<user_id>/<exercise_id>/`)               | Solo el propio usuario, mediante URLs firmadas                              |
+| Eventos del calendario (título, horarios, lugar, notas, estado, recordatorio) | `public.calendar_events`                                                             | Solo el propio usuario (RLS)                                                |
+| Rutinas en papel: título, fecha, ancho, alto y tamaño                         | `public.paper_routines`                                                              | Solo el propio usuario (RLS)                                                |
+| Imágenes de rutinas en papel y sus miniaturas (WebP sin metadatos)            | Storage, bucket privado `paper-routines` (`<user_id>/<id>/`)                         | Solo el propio usuario, mediante URLs firmadas                              |
+| Consultas al asistente de IA y sus respuestas                                 | Memoria de la pestaña del navegador; se envían a Anthropic para generar la respuesta | La persona; Anthropic según su política de privacidad. FitApp no las guarda |
+| Avisos ya mostrados (ID del evento y hora del aviso, máximo 100)              | `localStorage` del navegador                                                         | Solo ese navegador; se borra con los datos del sitio                        |
 
 ## Registro de errores
 
@@ -92,4 +109,7 @@ Los errores del servidor se registran sin contraseñas, tokens ni contenido de f
 - Si alguien pide una URL de subida y nunca termina el proceso, el archivo queda en su carpeta hasta que elimine el ejercicio. El límite de 10 solicitudes por hora acota ese uso.
 - Los avisos con FitApp cerrada (Web Push) no están implementados.
 - Las imágenes de rutinas no se analizan con antivirus: se aceptan solo después de decodificarlas y volver a codificarlas como WebP.
+- El asistente de IA se probó con un servidor simulado de la API, no con la API real: falta probarlo con una clave propia.
+- Las instrucciones de salud del asistente reducen, pero no eliminan, el riesgo de respuestas inadecuadas.
+- Tras eliminar una cuenta, un token de acceso ya emitido sigue siendo válido hasta que vence, pero no encuentra datos y la app lo rechaza porque verifica el usuario con Auth en cada vista.
 - Cuando la página usa un estado de carga (`loading.tsx`), Next.js responde "no encontrado" con estado HTTP 200 y `noindex`; el contenido nunca se expone.
