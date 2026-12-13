@@ -1,16 +1,14 @@
 import Link from "next/link";
 import { getMessages } from "@/i18n";
-import { ACCOUNT_SECURITY_PATH, DEFAULT_AUTHENTICATED_PATH, SignOutButton } from "@/modules/auth";
+import { DEFAULT_AUTHENTICATED_PATH, SignOutButton } from "@/modules/auth";
+import { ACCOUNT_PATH } from "@/modules/profile";
 import { getNavigationItems } from "../navigation";
 import { MobileMenu } from "./mobile-menu";
 import { NavLinks } from "./nav-links";
 
 export function AppHeader() {
-  const { appShell, common, accountSecurity } = getMessages();
-  const items = [
-    ...getNavigationItems(),
-    { href: ACCOUNT_SECURITY_PATH, label: accountSecurity.navLabel },
-  ];
+  const { account, appShell, common } = getMessages();
+  const items = [...getNavigationItems(), { href: ACCOUNT_PATH, label: account.navLabel }];
   return (
     <header className="border-border bg-surface relative border-b">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3">
