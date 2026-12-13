@@ -4,6 +4,7 @@ import { MISSING_ENV_MESSAGE } from "./constants";
 
 const serverEnvSchema = z.object({
   SUPABASE_SECRET_KEY: z.string().min(1).optional(),
+  ANTHROPIC_API_KEY: z.string().min(1).optional(),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
