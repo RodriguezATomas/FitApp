@@ -30,6 +30,14 @@ Servicios locales: API `http://127.0.0.1:54321`, Studio `http://127.0.0.1:54323`
 3. En **Project Settings → API Keys** copiar la clave _publishable_ (`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) y la _secret_ (`SUPABASE_SECRET_KEY`, solo servidor).
 4. Las secciones de cada módulo (Auth, Storage, notificaciones, IA) indican la configuración adicional.
 
+## Storage: videos de ejercicios
+
+La migración `20261213120200_routines.sql` crea el bucket privado `exercise-videos` (50 MB por archivo; `video/mp4`, `video/webm` y `video/quicktime`) con sus políticas. No hace falta crearlo a mano.
+
+- La subida necesita `SUPABASE_SECRET_KEY` en el servidor para emitir URLs firmadas. Si falta, la pantalla de edición lo indica y solo se pueden usar enlaces.
+- Verificá en **Storage → Settings** que el límite global de tamaño de archivo del proyecto sea de al menos 50 MB (en el plan gratuito el máximo es 50 MB).
+- Para cambiar el límite, actualizá en conjunto `file_size_limit` del bucket (nueva migración) y `VIDEO_MAX_BYTES` / `VIDEO_MAX_MEGABYTES` en `src/modules/routines/constants.ts`.
+
 ## Supabase Auth (producción)
 
 En **Authentication** del panel de Supabase:

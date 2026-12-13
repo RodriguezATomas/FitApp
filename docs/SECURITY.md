@@ -26,13 +26,23 @@ Cabeceras fijas: ver `src/shared/security/constants.ts`. La CSP se arma en `src/
 - Mensajes que no revelan si un correo está registrado (registro y recuperación).
 - Redirecciones posteriores al ingreso limitadas a rutas internas (`getSafeRedirectPath`), para evitar redirecciones abiertas.
 - Los flujos de cuenta se ejecutan desde el navegador para que los límites por IP de Supabase Auth y el CAPTCHA se apliquen a cada persona.
+- El servidor decide si falta el segundo factor con `public.mfa_requirement_met()` (JWT verificado y factores guardados en Auth), no con los datos de usuario de la cookie, que el navegador puede modificar.
+
+## Rutinas, ejercicios y videos
+
+- Cada Server Action valida con Zod, exige sesión con la 2FA cumplida (`getAuthorizedUser`) y consume el límite `routines_write` (300 escrituras por hora) antes de escribir.
+- Los IDs de las rutas se validan como UUID; un ID inválido, inexistente o ajeno muestra la misma página "no encontrada".
+- Videos por enlace: solo HTTPS y sin credenciales en la URL. Los únicos iframes permitidos por la CSP (`frame-src`) son `youtube-nocookie.com` y `player.vimeo.com`, con `sandbox` y `referrerpolicy` estricta.
+- Videos subidos: bucket privado con límite de tamaño y tipos MIME en Storage, URLs de subida firmadas emitidas solo por el servidor (límite `exercise_video_upload`: 10 por hora), verificación de la firma real del archivo y URLs de lectura firmadas por 1 hora. Al eliminar un ejercicio se borra su carpeta completa.
 
 ## Datos almacenados
 
-| Dato                                               | Dónde                    | Quién accede                                  |
-| -------------------------------------------------- | ------------------------ | --------------------------------------------- |
-| Correo, hash de contraseña, factores 2FA, sesiones | `auth.*` (Supabase Auth) | Solo Supabase Auth; la app usa la API de Auth |
-| Nombre visible y zona horaria                      | `public.profiles`        | Solo el propio usuario (RLS)                  |
+| Dato                                               | Dónde                                                                  | Quién accede                                   |
+| -------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------- |
+| Correo, hash de contraseña, factores 2FA, sesiones | `auth.*` (Supabase Auth)                                               | Solo Supabase Auth; la app usa la API de Auth  |
+| Nombre visible y zona horaria                      | `public.profiles`                                                      | Solo el propio usuario (RLS)                   |
+| Ejercicios, rutinas y su orden                     | `public.exercises`, `public.routines`, `public.routine_exercises`      | Solo el propio usuario (RLS)                   |
+| Videos explicativos subidos                        | Storage, bucket privado `exercise-videos` (`<user_id>/<exercise_id>/`) | Solo el propio usuario, mediante URLs firmadas |
 
 ## Registro de errores
 
@@ -46,3 +56,6 @@ Los errores del servidor se registran sin contraseñas, tokens ni contenido de f
 ## Limitaciones conocidas
 
 - No se realizó una auditoría de seguridad externa ni pruebas de penetración.
+- Los videos subidos no se transcodifican ni se analizan con antivirus: se verifica la firma del contenedor, no el contenido completo. Se sirven desde el dominio de Supabase Storage, no desde el de la app.
+- Si alguien pide una URL de subida y nunca termina el proceso, el archivo queda en su carpeta hasta que elimine el ejercicio. El límite de 10 solicitudes por hora acota ese uso.
+- Cuando la página usa un estado de carga (`loading.tsx`), Next.js responde "no encontrado" con estado HTTP 200 y `noindex`; el contenido nunca se expone.
