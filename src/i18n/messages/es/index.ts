@@ -2,6 +2,7 @@ import { account } from "./account";
 import { accountSecurity } from "./account-security";
 import { appShell } from "./app-shell";
 import { auth } from "./auth";
+import { calendar } from "./calendar";
 import { common } from "./common";
 import { progress } from "./progress";
 import { routines } from "./routines";
@@ -11,6 +12,7 @@ export const es = {
   accountSecurity,
   appShell,
   auth,
+  calendar,
   common,
   progress,
   routines,
