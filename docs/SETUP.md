@@ -10,6 +10,7 @@ Ver [`.env.example`](../.env.example). Reglas:
 ## Supabase local
 
 ```bash
+cp supabase/.env.example supabase/.env   # la CLI lo lee al iniciar (correo por SMTP, ver abajo)
 npm run db:start     # primera vez descarga las imágenes de Docker
 npx supabase status  # URL, clave publishable y clave secreta locales
 npm run db:reset     # aplica migraciones y seed
@@ -17,6 +18,38 @@ npm run db:test      # pruebas pgTAP
 ```
 
 Servicios locales: API `http://127.0.0.1:54321`, Studio `http://127.0.0.1:54323`, Mailpit `http://127.0.0.1:54324`.
+
+## Correos reales en local (SMTP)
+
+Por defecto (`SMTP_ENABLED=false` en `supabase/.env`), Supabase local entrega todos los correos a Mailpit y ninguno llega a una casilla real. Para recibirlos en tu correo, configurá un servidor SMTP. Con Gmail:
+
+1. En tu cuenta de Google, activá la **verificación en dos pasos** (es requisito para el paso siguiente).
+2. Creá una **contraseña de aplicación** en https://myaccount.google.com/apppasswords (por ejemplo, con el nombre "FitApp local"). Google la muestra una sola vez: son 16 letras.
+3. Completá `supabase/.env` (está ignorado por Git; nunca lo subas):
+
+   ```bash
+   SMTP_ENABLED=true
+   SMTP_HOST=smtp.gmail.com
+   SMTP_USER=tu-direccion@gmail.com
+   SMTP_PASS=la-contraseña-de-aplicación-sin-espacios
+   SMTP_ADMIN_EMAIL=tu-direccion@gmail.com
+   ```
+
+4. Reiniciá Supabase para que tome los cambios. Los datos se conservan; Mailpit se vacía.
+
+   ```bash
+   npx supabase stop
+   npx supabase start
+   ```
+
+Tené en cuenta:
+
+- Los enlaces de los correos apuntan a `http://localhost:3000`: abrilos en la misma computadora donde corre FitApp, no en el celular.
+- Supabase local permite hasta 10 correos por hora (`auth.rate_limit.email_sent`) y Gmail tiene su propio límite diario. Si un correo no aparece, revisá la carpeta de spam.
+- Para volver a Mailpit, poné `SMTP_ENABLED=false` y reiniciá Supabase.
+- Si falta algún dato con `SMTP_ENABLED=true`, `supabase start` falla e indica cuál. Para revisarlo antes: `npx supabase config validate --resolve-env`.
+- La contraseña de aplicación da acceso para enviar correo desde tu cuenta: si deja de usarse o se expone, revocala en la misma página de Google.
+- Gmail sirve para probar. En producción conviene un proveedor de correo transaccional con dominio propio (ver el punto 6 de [Supabase Auth (producción)](#supabase-auth-producción)).
 
 ## Supabase en la nube (producción)
 
