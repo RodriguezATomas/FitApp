@@ -7,6 +7,7 @@ import {
   NEXT_PATH_PARAM,
   TURNSTILE_FRAME_ORIGIN,
 } from "@/modules/auth";
+import { PROGRESS_PROTECTED_PATHS } from "@/modules/progress";
 import { ROUTINES_PROTECTED_PATHS, VIDEO_EMBED_ORIGINS } from "@/modules/routines";
 import { getPublicEnv } from "@/shared/config";
 import { REQUEST_PATH_HEADER_NAME } from "@/shared/routing";
@@ -19,7 +20,10 @@ import {
 } from "@/shared/security";
 import { refreshProxySession } from "@/shared/supabase/proxy-session";
 
-const MODULE_PROTECTED_PATHS: readonly string[] = [...ROUTINES_PROTECTED_PATHS];
+const MODULE_PROTECTED_PATHS: readonly string[] = [
+  ...ROUTINES_PROTECTED_PATHS,
+  ...PROGRESS_PROTECTED_PATHS,
+];
 
 function getFrameSources(): string[] {
   const isCaptchaEnabled = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
