@@ -4,6 +4,17 @@ Aplicación web adaptable (celular, tableta y computadora) para organizar entren
 
 > Estado: en desarrollo. La aplicación **no** fue sometida a una revisión de seguridad independiente y no debe considerarse lista para producción hasta completarla (ver [docs/SECURITY.md](docs/SECURITY.md)).
 
+## Módulos
+
+| Módulo                                                                                                      | Estado                                                    |
+| ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Cuenta: registro con verificación, recuperación, cambio de contraseña, 2FA, sesiones, perfil y zona horaria | Implementado                                              |
+| Rutinas y ejercicios (con videos por enlace o subidos)                                                      | Implementado                                              |
+| Progreso con gráfico accesible                                                                              | Implementado                                              |
+| Calendario (mes y semana) y recordatorios dentro de la app                                                  | Implementado; los avisos con la app cerrada (Web Push) no |
+| Imágenes de rutinas en papel                                                                                | Pendiente                                                 |
+| Asistente de IA y eliminación de cuenta                                                                     | Pendiente                                                 |
+
 ## Tecnologías
 
 - [Next.js 16](https://nextjs.org) (App Router, Server Actions) + TypeScript + Tailwind CSS 4
