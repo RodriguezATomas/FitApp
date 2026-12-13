@@ -28,7 +28,7 @@ export function MobileMenu({ items, footer }: { items: NavigationItem[]; footer?
   }, [isOpen]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <Button
         variant="secondary"
         aria-expanded={isOpen}
