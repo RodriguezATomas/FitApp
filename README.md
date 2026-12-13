@@ -13,7 +13,7 @@ Aplicación web adaptable (celular, tableta y computadora) para organizar entren
 | Progreso con gráfico accesible                                                                              | Implementado                                              |
 | Calendario (mes y semana) y recordatorios dentro de la app                                                  | Implementado; los avisos con la app cerrada (Web Push) no |
 | Imágenes de rutinas en papel (vista previa, título, fecha, almacenamiento privado)                          | Implementado                                              |
-| Asistente de IA y eliminación de cuenta                                                                     | Pendiente                                                 |
+| Asistente de IA (requiere `ANTHROPIC_API_KEY`) y eliminación de cuenta                                      | Implementado; el asistente se probó con una API simulada  |
 
 ## Tecnologías
 
@@ -39,6 +39,8 @@ npm run dev               # http://localhost:3000
 ```
 
 Los correos de verificación y recuperación se ven en Mailpit: http://127.0.0.1:54324.
+
+Para usar el asistente de IA, agregá `ANTHROPIC_API_KEY` a `.env.local` (ver [docs/SETUP.md](docs/SETUP.md#asistente-de-ia-anthropic)). Sin ella, el resto de la app funciona igual.
 
 ## Scripts
 

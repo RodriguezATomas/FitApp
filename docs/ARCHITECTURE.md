@@ -109,6 +109,21 @@ Las claves foráneas compuestas `(routine_id, user_id)` y `(exercise_id, user_id
 - **Edición y borrado**: se pueden cambiar el título y la fecha. Al eliminar, primero se borran los dos archivos (con la sesión del usuario) y después la fila; si falla el borrado de archivos, la imagen sigue listada para reintentar y no quedan archivos huérfanos.
 - **Límite de envío**: `experimental.serverActions.bodySizeLimit` y `experimental.proxyClientMaxBodySize` se fijaron en 11 MB (`next.config.ts`) para admitir la imagen; aplican a todas las Server Actions.
 
+### Asistente de IA
+
+- **Configuración**: la clave `ANTHROPIC_API_KEY` vive solo en el entorno del servidor (`src/shared/config/server-env.ts`). Sin ella, la sección muestra que el asistente no está configurado y no ofrece el formulario.
+- **Flujo**: el chat (`AssistantChat`) valida la consulta con Zod y llama a la Server Action `askAssistantAction`, que exige sesión con 2FA cumplida, vuelve a validar y delega en `askAssistant`. El servicio consume dos límites (`assistant_message`: 15 por hora; `assistant_daily`: 40 por día) y llama a la API de Mensajes con el SDK oficial (`@anthropic-ai/sdk`).
+- **Modelo y parámetros** (`src/modules/assistant/constants.ts`): `claude-opus-5-5` con esfuerzo `low`, hasta 4096 tokens de salida, 60 s de espera y un reintento. Se activa el respaldo del lado del servidor (`fallbacks: "default"`, beta `server-side-fallback-2026-07-01`): si el modelo declina por una política, la API reintenta con otro modelo dentro de la misma llamada.
+- **Instrucciones** (`assistant-prompt.ts`): solo entrenamiento; sin diagnósticos, tratamientos ni dosis; derivación a un profesional ante dolor, lesiones, embarazo, medicación o problemas de alimentación, y a atención urgente ante síntomas graves; texto plano; no pedir datos personales.
+- **Datos enviados**: la consulta y hasta los últimos 3 intercambios, que guarda el navegador en memoria (no se persisten). Si la persona marca la casilla en esa consulta, se agrega un resumen de hasta 10 rutinas (nombres, grupos musculares, dificultad, series, repeticiones y descanso) entre etiquetas `<rutinas_del_usuario>`; las notas libres nunca se envían y los signos `<` y `>` de los nombres se quitan.
+- **Respuesta**: se muestran solo los bloques de texto, como texto plano y con la etiqueta "Generado por IA". Una negativa (`stop_reason: "refusal"`) descarta el texto parcial y muestra un mensaje; si la respuesta llegó al límite de largo, se marca como incompleta.
+
+### Eliminación de cuenta
+
+- **Dónde**: **Cuenta → Datos y cuenta** (`/account/data`), que además resume qué datos se guardan.
+- **Requisitos**: sesión con 2FA cumplida, haber ingresado hace menos de 15 minutos (se lee el claim `amr` del JWT verificado con `getClaims`; si no, se ofrece volver a ingresar) y escribir el correo de la cuenta. Límite `account_delete`: 3 intentos por hora. Necesita `SUPABASE_SECRET_KEY`.
+- **Orden**: se borran con la clave secreta todos los archivos de la carpeta del usuario en `exercise-videos` y `paper-routines`, después el usuario de Auth (`auth.admin.deleteUser`), lo que borra en cascada todas sus filas y sesiones, y por último se limpian las cookies. Si falla el borrado de archivos, la cuenta sigue intacta y se puede reintentar.
+
 ## Decisiones
 
 | Decisión                                                                     | Motivo                                                                                                                                                |
@@ -123,4 +138,6 @@ Las claves foráneas compuestas `(routine_id, user_id)` y `(exercise_id, user_id
 | Eventos guardados como instantes UTC                                         | La hora de un evento no cambia si el usuario viaja o corrige su zona; la conversión y las reglas del horario de verano se resuelven en un solo lugar  |
 | Recordatorios dentro de la app, avisos del navegador solo con la app abierta | Funcionan sin servicios de envío ni credenciales extra; Web Push queda documentado como pendiente para no prometer avisos que no se pueden garantizar |
 | Imágenes reprocesadas en el servidor                                         | Garantiza que lo guardado es una imagen real, quita la ubicación y otros metadatos de las fotos y acota el tamaño guardado                            |
+| Asistente sin historial guardado                                             | Minimiza los datos personales: la conversación vive solo en el navegador y el servidor no la persiste                                                 |
+| Reingreso reciente para eliminar la cuenta                                   | Una sesión robada o un equipo desbloqueado no alcanzan para borrar la cuenta de forma irreversible                                                    |
 | Formularios con `useActionState` + envío manual                              | Se valida con Zod en el cliente antes de llamar a la acción y no se pierde lo escrito si el servidor rechaza datos                                    |
