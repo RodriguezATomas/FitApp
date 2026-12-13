@@ -12,6 +12,9 @@
   --danger: #b91c1c;
   --danger-hover: #991b1b;
   --focus: #2563eb;
+  /* Serie validada con la paleta de dataviz contra la superficie clara */
+  --chart-series: #257de0;
+  --chart-grid: #e2e8f0;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -27,6 +30,8 @@
     --danger: #f87171;
     --danger-hover: #fca5a5;
     --focus: #60a5fa;
+    --chart-series: #338ced;
+    --chart-grid: #1e293b;
   }
 }
 
@@ -42,6 +47,8 @@
   --color-danger: var(--danger);
   --color-danger-hover: var(--danger-hover);
   --color-focus: var(--focus);
+  --color-chart-series: var(--chart-series);
+  --color-chart-grid: var(--chart-grid);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

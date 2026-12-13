@@ -86,8 +86,8 @@ export const routines = {
   deleteExerciseTitle: "¿Eliminar este ejercicio?",
   deleteExerciseDescription: (routineCount: number) =>
     routineCount === 0
-      ? "Se eliminará el ejercicio y su video subido, si tiene. Esta acción no se puede deshacer."
-      : `Este ejercicio está en ${routineCount === 1 ? "1 rutina y se quitará de ella" : `${routineCount} rutinas y se quitará de ellas`}. También se eliminará su video subido, si tiene. Esta acción no se puede deshacer.`,
+      ? "Se eliminarán el ejercicio, sus registros de progreso y su video subido, si tiene. Esta acción no se puede deshacer."
+      : `Este ejercicio está en ${routineCount === 1 ? "1 rutina y se quitará de ella" : `${routineCount} rutinas y se quitará de ellas`}. También se eliminarán sus registros de progreso y su video subido, si tiene. Esta acción no se puede deshacer.`,
   backToExercises: "Volver a ejercicios",
   exerciseUsedIn: (routineCount: number) =>
     routineCount === 0

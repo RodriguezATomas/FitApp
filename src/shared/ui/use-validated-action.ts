@@ -35,10 +35,16 @@ export function useValidatedAction({
   const formRef = useRef<HTMLFormElement>(null);
   const [state, dispatch, isPending] = useActionState(action, INITIAL_ACTION_STATE);
   const [clientErrors, setClientErrors] = useState<FieldErrors>();
+  const [dismissedState, setDismissedState] = useState<ActionState>();
 
   useEffect(() => {
     if (resetOnSuccess && state.status === "success") formRef.current?.reset();
   }, [resetOnSuccess, state]);
+
+  // Al volver a escribir se oculta el aviso de éxito anterior para que no parezca del nuevo envío.
+  function handleInput() {
+    if (state.status === "success" && state !== dismissedState) setDismissedState(state);
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -56,10 +62,11 @@ export function useValidatedAction({
 
   return {
     formRef,
-    state,
+    state: state === dismissedState ? INITIAL_ACTION_STATE : state,
     isPending,
     hasClientErrors: clientErrors !== undefined,
     fieldErrors: clientErrors ?? state.fieldErrors ?? {},
+    handleInput,
     handleSubmit,
   };
 }

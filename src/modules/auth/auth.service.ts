@@ -10,11 +10,12 @@ import {
   NEXT_PATH_PARAM,
 } from "./constants";
 
+// getUser consulta al servidor de Auth: así un usuario eliminado o una sesión cerrada en otro dispositivo dejan de valer al instante.
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const supabase = await createServerSupabaseClient();
-  const { data, error } = await supabase.auth.getClaims();
-  if (error || !data?.claims.sub) return null;
-  return { id: data.claims.sub, email: String(data.claims.email ?? "") };
+  const { data, error } = await supabase.auth.getUser();
+  if (error || !data.user) return null;
+  return { id: data.user.id, email: data.user.email ?? "" };
 });
 
 // Usa la misma regla que las políticas RLS, con el JWT verificado y los factores guardados en Auth.
@@ -27,6 +28,7 @@ export const needsMfaChallenge = cache(async (): Promise<boolean> => {
 
 // listFactors consulta al servidor de Auth; la cookie de sesión no es confiable para decidir esto.
 export const hasVerifiedMfaFactor = cache(async (): Promise<boolean> => {
+  if (!(await getCurrentUser())) return false;
   const supabase = await createServerSupabaseClient();
   const { data, error } = await supabase.auth.mfa.listFactors();
   if (error) throw new Error(`MFA factor listing failed: ${error.code ?? error.name}`);

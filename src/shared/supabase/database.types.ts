@@ -3,6 +3,57 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      exercise_logs: {
+        Row: {
+          created_at: string;
+          exercise_id: string;
+          id: string;
+          notes: string | null;
+          performed_on: string;
+          repetitions: number;
+          sets: number;
+          updated_at: string;
+          user_id: string;
+          weight: number | null;
+          weight_unit: Database["public"]["Enums"]["weight_unit"];
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          exercise_id: string;
+          id?: string;
+          notes?: string | null;
+          performed_on: string;
+          repetitions: number;
+          sets: number;
+          updated_at?: string;
+          user_id?: string;
+          weight?: number | null;
+          weight_unit?: Database["public"]["Enums"]["weight_unit"];
+        };
+        Update: {
+          created_at?: string;
+          exercise_id?: string;
+          id?: string;
+          notes?: string | null;
+          performed_on?: string;
+          repetitions?: number;
+          sets?: number;
+          updated_at?: string;
+          user_id?: string;
+          weight?: number | null;
+          weight_unit?: Database["public"]["Enums"]["weight_unit"];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "exercise_logs_exercise_id_user_id_fkey";
+            columns: ["exercise_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "exercises";
+            referencedColumns: ["id", "user_id"];
+          },
+        ];
+      };
       exercises: {
         Row: {
           created_at: string;
@@ -221,6 +272,7 @@ export type Database = {
     };
     Enums: {
       exercise_difficulty: "beginner" | "intermediate" | "advanced";
+      weight_unit: "kg" | "lb";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -333,6 +385,7 @@ export const Constants = {
   public: {
     Enums: {
       exercise_difficulty: ["beginner", "intermediate", "advanced"],
+      weight_unit: ["kg", "lb"],
     },
   },
 } as const;

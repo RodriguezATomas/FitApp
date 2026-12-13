@@ -12,6 +12,7 @@ interface ConfirmActionFormProps {
   action: (state: ActionState, formData: FormData) => Promise<ActionState>;
   hiddenFields: Record<string, string>;
   triggerLabel: string;
+  triggerAccessibleLabel?: string;
   triggerVariant?: ButtonVariant;
   title: string;
   description: string;
@@ -24,6 +25,7 @@ export function ConfirmActionForm({
   action,
   hiddenFields,
   triggerLabel,
+  triggerAccessibleLabel,
   triggerVariant = "danger",
   title,
   description,
@@ -40,7 +42,11 @@ export function ConfirmActionForm({
 
   return (
     <>
-      <Button variant={triggerVariant} onClick={() => dialogRef.current?.showModal()}>
+      <Button
+        variant={triggerVariant}
+        aria-label={triggerAccessibleLabel}
+        onClick={() => dialogRef.current?.showModal()}
+      >
         {triggerLabel}
       </Button>
       <ConfirmDialogShell dialogRef={dialogRef} title={title} description={description}>

@@ -21,6 +21,9 @@ export const common = {
   textTooLong: (maxLength: number) => `Usá como máximo ${maxLength} caracteres.`,
   integerOutOfRange: (min: number, max: number) =>
     `Ingresá un número entero entre ${min} y ${max}.`,
+  decimalOutOfRange: (minExclusive: number, max: number) =>
+    `Ingresá un número mayor que ${minExclusive} y hasta ${max}.`,
+  tooManyDecimals: (maxDecimals: number) => `Usá como máximo ${maxDecimals} decimales.`,
   actions: "Acciones",
   retry: "Reintentar",
   goHome: "Ir al inicio",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getMessages } from "@/i18n";
+import { progressPath } from "@/modules/progress";
 import {
   deleteExerciseAction,
   DifficultyLabel,
@@ -26,7 +27,7 @@ export async function generateMetadata({
 }
 
 export default async function ExerciseDetailPage({ params }: PageProps<"/exercises/[exerciseId]">) {
-  const { common, routines } = getMessages();
+  const { common, progress, routines } = getMessages();
   const exerciseId = requireRecordId((await params).exerciseId);
   const exercise = await getExercise(exerciseId);
   if (!exercise) notFound();
@@ -45,6 +46,9 @@ export default async function ExerciseDetailPage({ params }: PageProps<"/exercis
         description={routines.exerciseUsedIn(routineCount)}
         actions={
           <>
+            <ButtonLink href={progressPath({ exerciseId: exercise.id })} variant="secondary">
+              {progress.viewProgress}
+            </ButtonLink>
             <ButtonLink href={exerciseEditPath(exercise.id)} variant="secondary">
               {routines.editExercise}
             </ButtonLink>

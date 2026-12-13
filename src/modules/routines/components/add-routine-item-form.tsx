@@ -29,7 +29,7 @@ export function AddRoutineItemForm({
   preselectedExerciseId,
 }: AddRoutineItemFormProps) {
   const { common, routines } = getMessages();
-  const { formRef, state, isPending, hasClientErrors, fieldErrors, handleSubmit } =
+  const { formRef, state, isPending, hasClientErrors, fieldErrors, handleInput, handleSubmit } =
     useValidatedAction({
       action: addRoutineItemAction,
       schema: newRoutineItemSchema,
@@ -51,7 +51,13 @@ export function AddRoutineItemForm({
   }
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-4">
+    <form
+      ref={formRef}
+      onSubmit={handleSubmit}
+      onInput={handleInput}
+      noValidate
+      className="space-y-4"
+    >
       <FormErrorSummary
         state={state}
         hasClientErrors={hasClientErrors}

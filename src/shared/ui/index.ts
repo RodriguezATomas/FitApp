@@ -13,3 +13,4 @@ export * from "./styles";
 export * from "./submit-button";
 export * from "./use-form-feedback";
 export * from "./use-validated-action";
+export * from "./use-element-width";
