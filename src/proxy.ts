@@ -7,6 +7,7 @@ import {
   NEXT_PATH_PARAM,
   TURNSTILE_FRAME_ORIGIN,
 } from "@/modules/auth";
+import { ASSISTANT_PROTECTED_PATHS } from "@/modules/assistant";
 import { CALENDAR_PROTECTED_PATHS } from "@/modules/calendar";
 import { PAPER_ROUTINES_PROTECTED_PATHS } from "@/modules/paper-routines";
 import { PROGRESS_PROTECTED_PATHS } from "@/modules/progress";
@@ -27,6 +28,7 @@ const MODULE_PROTECTED_PATHS: readonly string[] = [
   ...PROGRESS_PROTECTED_PATHS,
   ...CALENDAR_PROTECTED_PATHS,
   ...PAPER_ROUTINES_PROTECTED_PATHS,
+  ...ASSISTANT_PROTECTED_PATHS,
 ];
 
 function getFrameSources(): string[] {
