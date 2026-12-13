@@ -26,6 +26,7 @@ Cabeceras fijas: ver `src/shared/security/constants.ts`. La CSP se arma en `src/
 - Mensajes que no revelan si un correo está registrado (registro y recuperación).
 - Redirecciones posteriores al ingreso limitadas a rutas internas (`getSafeRedirectPath`), para evitar redirecciones abiertas.
 - Los flujos de cuenta se ejecutan desde el navegador para que los límites por IP de Supabase Auth y el CAPTCHA se apliquen a cada persona.
+- Las vistas privadas y las Server Actions verifican la sesión con el servidor de Auth (`getUser`): si la persona cerró sesión en todos los dispositivos o eliminó su cuenta, el acceso termina en la siguiente solicitud. El `proxy` solo valida la firma del JWT para redirigir rápido; en las páginas de invitado confirma la sesión con Auth y borra las cookies inválidas.
 - El servidor decide si falta el segundo factor con `public.mfa_requirement_met()` (JWT verificado y factores guardados en Auth), no con los datos de usuario de la cookie, que el navegador puede modificar.
 
 ## Rutinas, ejercicios y videos
@@ -35,14 +36,21 @@ Cabeceras fijas: ver `src/shared/security/constants.ts`. La CSP se arma en `src/
 - Videos por enlace: solo HTTPS y sin credenciales en la URL. Los únicos iframes permitidos por la CSP (`frame-src`) son `youtube-nocookie.com` y `player.vimeo.com`, con `sandbox` y `referrerpolicy` estricta.
 - Videos subidos: bucket privado con límite de tamaño y tipos MIME en Storage, URLs de subida firmadas emitidas solo por el servidor (límite `exercise_video_upload`: 10 por hora), verificación de la firma real del archivo y URLs de lectura firmadas por 1 hora. Al eliminar un ejercicio se borra su carpeta completa.
 
+## Progreso
+
+- Las Server Actions validan con Zod, exigen sesión con la 2FA cumplida y consumen el límite `progress_write` (300 escrituras por hora).
+- La fecha se valida contra el "hoy" de la zona horaria del usuario en el cliente y en el servidor; la base rechaza fechas futuras con un trigger. La clave foránea compuesta impide registrar progreso en ejercicios ajenos y `exercise_id` no se puede cambiar después de crear el registro.
+- La página muestra un aviso visible: los registros y gráficos no son consejo médico ni un plan de entrenamiento. La app no pide datos de salud (peso corporal, medidas ni condiciones médicas).
+
 ## Datos almacenados
 
-| Dato                                               | Dónde                                                                  | Quién accede                                   |
-| -------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------- |
-| Correo, hash de contraseña, factores 2FA, sesiones | `auth.*` (Supabase Auth)                                               | Solo Supabase Auth; la app usa la API de Auth  |
-| Nombre visible y zona horaria                      | `public.profiles`                                                      | Solo el propio usuario (RLS)                   |
-| Ejercicios, rutinas y su orden                     | `public.exercises`, `public.routines`, `public.routine_exercises`      | Solo el propio usuario (RLS)                   |
-| Videos explicativos subidos                        | Storage, bucket privado `exercise-videos` (`<user_id>/<exercise_id>/`) | Solo el propio usuario, mediante URLs firmadas |
+| Dato                                                               | Dónde                                                                  | Quién accede                                   |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------- |
+| Correo, hash de contraseña, factores 2FA, sesiones                 | `auth.*` (Supabase Auth)                                               | Solo Supabase Auth; la app usa la API de Auth  |
+| Nombre visible y zona horaria                                      | `public.profiles`                                                      | Solo el propio usuario (RLS)                   |
+| Ejercicios, rutinas y su orden                                     | `public.exercises`, `public.routines`, `public.routine_exercises`      | Solo el propio usuario (RLS)                   |
+| Registros de progreso (fecha, cargas, series, repeticiones, notas) | `public.exercise_logs`                                                 | Solo el propio usuario (RLS)                   |
+| Videos explicativos subidos                                        | Storage, bucket privado `exercise-videos` (`<user_id>/<exercise_id>/`) | Solo el propio usuario, mediante URLs firmadas |
 
 ## Registro de errores
 
