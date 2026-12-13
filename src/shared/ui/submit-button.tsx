@@ -18,6 +18,7 @@ export function SubmitButton({
   pendingLabel,
   disabled,
   isPending,
+  onClick,
   ...props
 }: SubmitButtonProps) {
   const formStatus = useFormStatus();
@@ -25,8 +26,14 @@ export function SubmitButton({
   return (
     <Button
       type="submit"
-      disabled={pending || disabled}
+      disabled={disabled}
+      // Mientras envía se usa aria-disabled y no disabled, para que el foco no salte al inicio de la página.
+      aria-disabled={pending || undefined}
       aria-busy={pending || undefined}
+      onClick={(event) => {
+        if (pending) event.preventDefault();
+        else onClick?.(event);
+      }}
       {...props}
     >
       {pending ? (

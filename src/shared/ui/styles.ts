@@ -1,5 +1,5 @@
 export const BUTTON_BASE_CLASSES =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60";
 
 export const BUTTON_VARIANT_CLASSES = {
   primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
