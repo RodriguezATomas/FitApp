@@ -1,0 +1,56 @@
+export const paperRoutines = {
+  navLabel: "Rutinas en papel",
+  title: "Rutinas en papel",
+  description:
+    "Guardá fotos de tus rutinas escritas a mano o impresas para tenerlas siempre con vos.",
+  privacyNote:
+    "Las imágenes se guardan en un almacenamiento privado: solo vos podés verlas, mediante enlaces que vencen en una hora.",
+  upload: "Subir imagen",
+  uploadTitle: "Subir rutina en papel",
+  uploading: "Subiendo y procesando…",
+  imageLabel: "Imagen",
+  imageHint: (maxMegabytes: number) =>
+    `JPG, PNG o WebP de hasta ${maxMegabytes} MB. Antes de guardarla quitamos los datos ocultos de la foto, como la ubicación.`,
+  imageRequired: "Elegí una imagen.",
+  imageInvalidType: "Elegí una imagen JPG, PNG o WebP.",
+  imageTooLarge: (maxMegabytes: number) =>
+    `La imagen supera los ${maxMegabytes} MB. Elegí una más liviana.`,
+  imageInvalidContent: "El archivo no es una imagen válida o está dañado. Probá con otro.",
+  uploadNotConfigured:
+    "La subida de imágenes no está disponible porque falta configurar el servidor.",
+  previewHeading: "Vista previa",
+  previewAlt: "Vista previa de la imagen elegida",
+  selectedFile: (name: string, size: string) => `${name} · ${size}`,
+  titleLabel: "Título",
+  titleHint: "Por ejemplo: Rutina de piernas de marzo.",
+  dateLabel: "Fecha de la rutina",
+  dateHint: "La fecha que figura en el papel o la del día en que la usaste.",
+  invalidDate: "Ingresá una fecha válida.",
+  dateOutOfRange: (minYear: number, maxYear: number) =>
+    `Elegí una fecha entre ${minYear} y ${maxYear}.`,
+  saveChanges: "Guardar cambios",
+  saving: "Guardando…",
+  editTitle: "Editar datos de la imagen",
+  listLabel: "Tus rutinas en papel",
+  emptyTitle: "Todavía no subiste rutinas en papel",
+  emptyDescription:
+    "Sacale una foto a tu rutina y subila para tenerla junto al resto de tu entrenamiento.",
+  imageAlt: (title: string) => `Imagen de la rutina «${title}»`,
+  imageUnavailable: "No pudimos cargar la imagen. Recargá la página para intentarlo de nuevo.",
+  openFullSize: "Abrir en tamaño completo",
+  opensInNewTab: "(se abre en otra pestaña)",
+  detailDate: "Fecha",
+  detailDimensions: "Dimensiones",
+  detailSize: "Tamaño guardado",
+  dimensions: (width: number, height: number) => `${width} × ${height} px`,
+  backToList: "Volver a rutinas en papel",
+  deleteImage: "Eliminar imagen",
+  deleteTitle: "¿Eliminar esta imagen?",
+  deleteDescription: (title: string) =>
+    `Se eliminará «${title}» junto con sus archivos. Esta acción no se puede deshacer.`,
+  deleting: "Eliminando…",
+  paginationLabel: "Páginas de rutinas en papel",
+  newerPage: "Más recientes",
+  olderPage: "Anteriores",
+  pageStatus: (page: number, total: number) => `Página ${page} de ${total}`,
+};
