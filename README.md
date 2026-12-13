@@ -55,6 +55,15 @@ Para usar el asistente de IA, agregá `ANTHROPIC_API_KEY` a `.env.local` (ver [d
 | `npm run db:types`                        | Regenera `src/shared/supabase/database.types.ts`                |
 | `npm run verify`                          | Formato, lint, tipos, pruebas y build                           |
 
+## Integración continua
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) corre en GitHub Actions en cada push y pull request a `develop` y `test` (y a mano desde la pestaña **Actions**). Tiene dos trabajos:
+
+- **Formato, lint, tipos, pruebas y build**: `npm ci` y `npm run verify`.
+- **Pruebas de la base (pgTAP)**: levanta Supabase local en el runner (aplica todas las migraciones) y corre `npm run db:test`.
+
+No usa secretos: la clave de Anthropic y la secreta de Supabase no hacen falta para estas pruebas.
+
 ## Documentación
 
 - [Arquitectura y modelo de datos](docs/ARCHITECTURE.md)
