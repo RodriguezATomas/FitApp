@@ -3,6 +3,66 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      calendar_events: {
+        Row: {
+          created_at: string;
+          ends_at: string;
+          id: string;
+          location: string | null;
+          notes: string | null;
+          remind_at: string | null;
+          reminder_acknowledged_at: string | null;
+          reminder_minutes_before: number | null;
+          routine_id: string | null;
+          starts_at: string;
+          status: Database["public"]["Enums"]["calendar_event_status"];
+          title: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          ends_at: string;
+          id?: string;
+          location?: string | null;
+          notes?: string | null;
+          remind_at?: string | null;
+          reminder_acknowledged_at?: string | null;
+          reminder_minutes_before?: number | null;
+          routine_id?: string | null;
+          starts_at: string;
+          status?: Database["public"]["Enums"]["calendar_event_status"];
+          title: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          ends_at?: string;
+          id?: string;
+          location?: string | null;
+          notes?: string | null;
+          remind_at?: string | null;
+          reminder_acknowledged_at?: string | null;
+          reminder_minutes_before?: number | null;
+          routine_id?: string | null;
+          starts_at?: string;
+          status?: Database["public"]["Enums"]["calendar_event_status"];
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "calendar_events_routine_id_user_id_fkey";
+            columns: ["routine_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "routines";
+            referencedColumns: ["id", "user_id"];
+          },
+        ];
+      };
       exercise_logs: {
         Row: {
           created_at: string;
@@ -271,6 +331,7 @@ export type Database = {
       };
     };
     Enums: {
+      calendar_event_status: "pending" | "done" | "cancelled";
       exercise_difficulty: "beginner" | "intermediate" | "advanced";
       weight_unit: "kg" | "lb";
     };
@@ -384,6 +445,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      calendar_event_status: ["pending", "done", "cancelled"],
       exercise_difficulty: ["beginner", "intermediate", "advanced"],
       weight_unit: ["kg", "lb"],
     },

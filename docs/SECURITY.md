@@ -42,15 +42,27 @@ Cabeceras fijas: ver `src/shared/security/constants.ts`. La CSP se arma en `src/
 - La fecha se valida contra el "hoy" de la zona horaria del usuario en el cliente y en el servidor; la base rechaza fechas futuras con un trigger. La clave foránea compuesta impide registrar progreso en ejercicios ajenos y `exercise_id` no se puede cambiar después de crear el registro.
 - La página muestra un aviso visible: los registros y gráficos no son consejo médico ni un plan de entrenamiento. La app no pide datos de salud (peso corporal, medidas ni condiciones médicas).
 
+## Perfil, calendario y recordatorios
+
+- Las Server Actions validan con Zod, exigen sesión con la 2FA cumplida y consumen sus límites: `profile_write` (30 cambios por hora) y `calendar_write` (300 escrituras por hora, incluida la confirmación de recordatorios).
+- La zona horaria se valida en el cliente, en el servidor (`Intl`) y en la base (`pg_timezone_names`).
+- La base valida duración (fin posterior al inicio y como máximo 24 horas), rango de fechas y anticipación del recordatorio. `remind_at` lo calcula un trigger: el usuario no puede escribirlo (sin permiso de `update` sobre la columna) y la hora de confirmación la pone el servidor (`now()`).
+- La clave foránea compuesta `(routine_id, user_id)` impide vincular un evento con una rutina ajena; si se borra la rutina, el evento queda sin rutina.
+- `GET /api/reminders` exige sesión (401 sin ella), devuelve solo título y horarios de los eventos del usuario (RLS) y responde con `Cache-Control: private, no-store`.
+- Avisos del navegador: el permiso se pide solo ante un clic. El aviso muestra el título del evento, que puede verse en la pantalla bloqueada según la configuración del sistema. El service worker no guarda datos ni hace solicitudes: solo enfoca o abre FitApp al tocar el aviso, y únicamente en rutas del mismo origen.
+- Los avisos no están garantizados: llegan solo con FitApp abierta, pueden demorarse hasta un minuto y dependen del permiso del navegador. Los recordatorios pendientes siempre se ven dentro de la app.
+
 ## Datos almacenados
 
-| Dato                                                               | Dónde                                                                  | Quién accede                                   |
-| ------------------------------------------------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------- |
-| Correo, hash de contraseña, factores 2FA, sesiones                 | `auth.*` (Supabase Auth)                                               | Solo Supabase Auth; la app usa la API de Auth  |
-| Nombre visible y zona horaria                                      | `public.profiles`                                                      | Solo el propio usuario (RLS)                   |
-| Ejercicios, rutinas y su orden                                     | `public.exercises`, `public.routines`, `public.routine_exercises`      | Solo el propio usuario (RLS)                   |
-| Registros de progreso (fecha, cargas, series, repeticiones, notas) | `public.exercise_logs`                                                 | Solo el propio usuario (RLS)                   |
-| Videos explicativos subidos                                        | Storage, bucket privado `exercise-videos` (`<user_id>/<exercise_id>/`) | Solo el propio usuario, mediante URLs firmadas |
+| Dato                                                                          | Dónde                                                                  | Quién accede                                         |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------- |
+| Correo, hash de contraseña, factores 2FA, sesiones                            | `auth.*` (Supabase Auth)                                               | Solo Supabase Auth; la app usa la API de Auth        |
+| Nombre visible y zona horaria                                                 | `public.profiles`                                                      | Solo el propio usuario (RLS)                         |
+| Ejercicios, rutinas y su orden                                                | `public.exercises`, `public.routines`, `public.routine_exercises`      | Solo el propio usuario (RLS)                         |
+| Registros de progreso (fecha, cargas, series, repeticiones, notas)            | `public.exercise_logs`                                                 | Solo el propio usuario (RLS)                         |
+| Videos explicativos subidos                                                   | Storage, bucket privado `exercise-videos` (`<user_id>/<exercise_id>/`) | Solo el propio usuario, mediante URLs firmadas       |
+| Eventos del calendario (título, horarios, lugar, notas, estado, recordatorio) | `public.calendar_events`                                               | Solo el propio usuario (RLS)                         |
+| Avisos ya mostrados (ID del evento y hora del aviso, máximo 100)              | `localStorage` del navegador                                           | Solo ese navegador; se borra con los datos del sitio |
 
 ## Registro de errores
 
@@ -66,4 +78,5 @@ Los errores del servidor se registran sin contraseñas, tokens ni contenido de f
 - No se realizó una auditoría de seguridad externa ni pruebas de penetración.
 - Los videos subidos no se transcodifican ni se analizan con antivirus: se verifica la firma del contenedor, no el contenido completo. Se sirven desde el dominio de Supabase Storage, no desde el de la app.
 - Si alguien pide una URL de subida y nunca termina el proceso, el archivo queda en su carpeta hasta que elimine el ejercicio. El límite de 10 solicitudes por hora acota ese uso.
+- Los avisos con FitApp cerrada (Web Push) no están implementados.
 - Cuando la página usa un estado de carga (`loading.tsx`), Next.js responde "no encontrado" con estado HTTP 200 y `noindex`; el contenido nunca se expone.

@@ -7,6 +7,7 @@ import {
   NEXT_PATH_PARAM,
   TURNSTILE_FRAME_ORIGIN,
 } from "@/modules/auth";
+import { CALENDAR_PROTECTED_PATHS } from "@/modules/calendar";
 import { PROGRESS_PROTECTED_PATHS } from "@/modules/progress";
 import { ROUTINES_PROTECTED_PATHS, VIDEO_EMBED_ORIGINS } from "@/modules/routines";
 import { getPublicEnv } from "@/shared/config";
@@ -23,6 +24,7 @@ import { refreshProxySession } from "@/shared/supabase/proxy-session";
 const MODULE_PROTECTED_PATHS: readonly string[] = [
   ...ROUTINES_PROTECTED_PATHS,
   ...PROGRESS_PROTECTED_PATHS,
+  ...CALENDAR_PROTECTED_PATHS,
 ];
 
 function getFrameSources(): string[] {
@@ -86,7 +88,7 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     {
-      source: "/((?!api/cron|_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest).*)",
+      source: "/((?!_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

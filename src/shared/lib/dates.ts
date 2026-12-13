@@ -1,5 +1,6 @@
+import { MILLISECONDS_PER_DAY } from "./time-constants";
+
 const ISO_DATE_LOCALE = "en-CA";
-const MILLISECONDS_PER_DAY = 86_400_000;
 const ISO_DATE_LENGTH = 10;
 
 export const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
