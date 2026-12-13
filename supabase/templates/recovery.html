@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+  <body style="font-family: Arial, Helvetica, sans-serif; color: #0f172a; line-height: 1.5">
+    <h1 style="font-size: 20px">FitApp</h1>
+    <p>Recibimos un pedido para restablecer tu contraseña. El enlace vence en una hora.</p>
+    <p>
+      <a
+        href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery"
+        style="
+          display: inline-block;
+          background: #047857;
+          color: #ffffff;
+          padding: 12px 20px;
+          border-radius: 8px;
+          text-decoration: none;
+        "
+        >Restablecer contraseña</a
+      >
+    </p>
+    <p style="color: #475569; font-size: 13px">
+      Si no fuiste vos, ignorá este correo. FitApp nunca te va a pedir tu contraseña por correo.
+    </p>
+  </body>
+</html>

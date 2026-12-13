@@ -19,10 +19,14 @@ export function errorState(message: string, fieldErrors?: FieldErrors): ActionSt
 }
 
 export function validationErrorState(message: string, error: ZodError): ActionState {
+  return errorState(message, groupIssuesByField(error));
+}
+
+export function groupIssuesByField(error: ZodError): FieldErrors {
   const fieldErrors: FieldErrors = {};
   for (const issue of error.issues) {
     const key = issue.path.join(".") || "form";
     fieldErrors[key] = [...(fieldErrors[key] ?? []), issue.message];
   }
-  return errorState(message, fieldErrors);
+  return fieldErrors;
 }

@@ -4,6 +4,7 @@ import { ERROR_TEXT_CLASSES, HINT_CLASSES, INPUT_CLASSES, LABEL_CLASSES } from "
 
 interface FieldShellProps {
   id: string;
+  extraDescribedBy?: string;
   label: string;
   hint?: string;
   errors?: string[];
@@ -11,10 +12,18 @@ interface FieldShellProps {
   children: (describedBy: string | undefined, isInvalid: boolean) => ReactNode;
 }
 
-function FieldShell({ id, label, hint, errors, optionalLabel, children }: FieldShellProps) {
+function FieldShell({
+  id,
+  extraDescribedBy,
+  label,
+  hint,
+  errors,
+  optionalLabel,
+  children,
+}: FieldShellProps) {
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = errors?.length ? `${id}-error` : undefined;
-  const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
+  const describedBy = [hintId, errorId, extraDescribedBy].filter(Boolean).join(" ") || undefined;
   return (
     <div className="space-y-1.5">
       <label htmlFor={id} className={LABEL_CLASSES}>
@@ -35,7 +44,11 @@ function FieldShell({ id, label, hint, errors, optionalLabel, children }: FieldS
   );
 }
 
-type SharedFieldProps = Omit<FieldShellProps, "id" | "children"> & { name: string; id?: string };
+type SharedFieldProps = Omit<FieldShellProps, "id" | "children" | "extraDescribedBy"> & {
+  name: string;
+  id?: string;
+  "aria-describedby"?: string;
+};
 
 export function TextField({
   label,
@@ -45,12 +58,14 @@ export function TextField({
   id,
   name,
   className,
+  "aria-describedby": extraDescribedBy,
   ...inputProps
 }: SharedFieldProps & ComponentProps<"input">) {
   const fieldId = id ?? `field-${name}`;
   return (
     <FieldShell
       id={fieldId}
+      extraDescribedBy={extraDescribedBy}
       label={label}
       hint={hint}
       errors={errors}
@@ -78,12 +93,14 @@ export function TextAreaField({
   id,
   name,
   className,
+  "aria-describedby": extraDescribedBy,
   ...textareaProps
 }: SharedFieldProps & ComponentProps<"textarea">) {
   const fieldId = id ?? `field-${name}`;
   return (
     <FieldShell
       id={fieldId}
+      extraDescribedBy={extraDescribedBy}
       label={label}
       hint={hint}
       errors={errors}
@@ -112,12 +129,14 @@ export function SelectField({
   name,
   className,
   children,
+  "aria-describedby": extraDescribedBy,
   ...selectProps
 }: SharedFieldProps & ComponentProps<"select">) {
   const fieldId = id ?? `field-${name}`;
   return (
     <FieldShell
       id={fieldId}
+      extraDescribedBy={extraDescribedBy}
       label={label}
       hint={hint}
       errors={errors}

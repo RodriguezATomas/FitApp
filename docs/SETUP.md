@@ -29,3 +29,28 @@ Servicios locales: API `http://127.0.0.1:54321`, Studio `http://127.0.0.1:54323`
    ```
 3. En **Project Settings → API Keys** copiar la clave _publishable_ (`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) y la _secret_ (`SUPABASE_SECRET_KEY`, solo servidor).
 4. Las secciones de cada módulo (Auth, Storage, notificaciones, IA) indican la configuración adicional.
+
+## Supabase Auth (producción)
+
+En **Authentication** del panel de Supabase:
+
+1. **URL Configuration**: _Site URL_ = URL pública de la app (igual a `NEXT_PUBLIC_SITE_URL`). Agregá esa URL con `/**` en _Redirect URLs_.
+2. **Sign In / Providers → Email**: activar _Confirm email_ y _Secure password change_. Desactivar proveedores que no uses.
+3. **Password security**: longitud mínima **10** y requisito _letters and digits_ (coinciden con la validación del cliente en `src/modules/auth/constants.ts`). En planes pagos, activar **leaked password protection** (HaveIBeenPwned).
+4. **Multi-Factor**: habilitar **TOTP** (enroll y verify).
+5. **Emails → Templates**: copiar el contenido de `supabase/templates/*.html` en _Confirm signup_, _Reset password_, _Change email_ y _Reauthentication_. Los enlaces usan `{{ .SiteURL }}/auth/confirm?token_hash=…`.
+6. **SMTP**: configurar un proveedor SMTP propio (el servidor de correo incluido tiene límites muy bajos y no es apto para producción).
+7. **Rate limits**: revisar los límites por IP de registro, ingreso, verificación y envío de correos.
+8. **Sessions** (planes pagos): considerar _time-box_ e _inactivity timeout_.
+
+### CAPTCHA opcional (Cloudflare Turnstile)
+
+1. Crear un sitio en Cloudflare Turnstile y obtener la clave pública y la secreta.
+2. En Supabase: **Authentication → Attack Protection → CAPTCHA**, proveedor _Turnstile_, pegar la clave **secreta**.
+3. En la app: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` con la clave **pública**. La CSP agrega `challenges.cloudflare.com` a `frame-src` solo cuando la variable existe.
+
+Activá ambas partes juntas: si Supabase exige CAPTCHA y la app no tiene la clave pública, nadie podrá ingresar.
+
+### Pérdida del dispositivo de 2FA
+
+Si una persona pierde su único dispositivo, un administrador puede eliminar el factor desde **Authentication → Users → (usuario) → MFA factors** luego de verificar su identidad por otro medio. Por eso la app recomienda registrar un dispositivo de respaldo.

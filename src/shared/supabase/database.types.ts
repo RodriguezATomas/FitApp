@@ -3,6 +3,31 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      profiles: {
+        Row: {
+          created_at: string;
+          display_name: string | null;
+          id: string;
+          time_zone: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          display_name?: string | null;
+          id: string;
+          time_zone?: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          display_name?: string | null;
+          id?: string;
+          time_zone?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       rate_limit_counters: {
         Row: {
           request_count: number;
@@ -61,6 +86,7 @@ export type Database = {
     };
     Functions: {
       consume_rate_limit: { Args: { p_scope: string }; Returns: boolean };
+      is_valid_time_zone: { Args: { p_time_zone: string }; Returns: boolean };
       mfa_requirement_met: { Args: Record<PropertyKey, never>; Returns: boolean };
     };
     Enums: {
