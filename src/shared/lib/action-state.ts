@@ -6,6 +6,8 @@ export interface ActionState {
   status: "idle" | "success" | "error";
   message?: string;
   fieldErrors?: FieldErrors;
+  // Motivo del error de servicio, para que la interfaz ofrezca una salida específica (por ejemplo, volver a ingresar).
+  reason?: string;
 }
 
 export const INITIAL_ACTION_STATE: ActionState = { status: "idle" };

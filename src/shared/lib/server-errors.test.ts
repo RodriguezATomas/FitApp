@@ -5,12 +5,13 @@ import { ServiceError } from "./service-error";
 describe("toActionErrorState", () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it("usa el mensaje específico del motivo cuando existe", () => {
+  it("usa el mensaje específico del motivo cuando existe y conserva el motivo", () => {
     const error = new ServiceError("invalid_input", { reason: "custom" });
     expect(toActionErrorState("test", error, { custom: "Mensaje propio" })).toEqual({
       status: "error",
       message: "Mensaje propio",
       fieldErrors: undefined,
+      reason: "custom",
     });
   });
 
