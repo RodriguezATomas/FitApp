@@ -1,0 +1,28 @@
+import type { ZodError } from "zod";
+
+export type FieldErrors = Record<string, string[] | undefined>;
+
+export interface ActionState {
+  status: "idle" | "success" | "error";
+  message?: string;
+  fieldErrors?: FieldErrors;
+}
+
+export const INITIAL_ACTION_STATE: ActionState = { status: "idle" };
+
+export function successState(message?: string): ActionState {
+  return { status: "success", message };
+}
+
+export function errorState(message: string, fieldErrors?: FieldErrors): ActionState {
+  return { status: "error", message, fieldErrors };
+}
+
+export function validationErrorState(message: string, error: ZodError): ActionState {
+  const fieldErrors: FieldErrors = {};
+  for (const issue of error.issues) {
+    const key = issue.path.join(".") || "form";
+    fieldErrors[key] = [...(fieldErrors[key] ?? []), issue.message];
+  }
+  return errorState(message, fieldErrors);
+}
