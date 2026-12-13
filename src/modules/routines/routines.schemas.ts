@@ -1,6 +1,13 @@
 import { getMessages } from "@/i18n";
 import { formDataToRecord } from "@/shared/lib/form-validation";
-import { getStringList, z } from "@/shared/validation";
+import {
+  getStringList,
+  isBlank,
+  optionalInteger,
+  optionalText,
+  requiredText,
+  z,
+} from "@/shared/validation";
 import {
   EXERCISE_DIFFICULTIES,
   EXERCISE_NOTES_MAX_LENGTH,
@@ -22,38 +29,7 @@ import {
 import { parseVideoUrl } from "./video-url";
 
 const MUSCLE_GROUPS_FIELD = "muscleGroups";
-const { common, routines: messages } = getMessages();
-
-function isBlank(value: unknown): boolean {
-  return value === undefined || value === null || String(value).trim() === "";
-}
-
-const requiredText = (maxLength: number) =>
-  z
-    .string({ error: common.requiredField })
-    .trim()
-    .min(1, { error: common.requiredField })
-    .max(maxLength, { error: common.textTooLong(maxLength) });
-
-const optionalText = (maxLength: number) =>
-  z.preprocess(
-    (value) => (isBlank(value) ? null : String(value).trim()),
-    z
-      .string()
-      .max(maxLength, { error: common.textTooLong(maxLength) })
-      .nullable(),
-  );
-
-const optionalInteger = (min: number, max: number) =>
-  z.preprocess(
-    (value) => (isBlank(value) ? null : Number(String(value).trim())),
-    z
-      .number({ error: common.integerOutOfRange(min, max) })
-      .int({ error: common.integerOutOfRange(min, max) })
-      .min(min, { error: common.integerOutOfRange(min, max) })
-      .max(max, { error: common.integerOutOfRange(min, max) })
-      .nullable(),
-  );
+const { routines: messages } = getMessages();
 
 export const recordIdSchema = z.uuid();
 
