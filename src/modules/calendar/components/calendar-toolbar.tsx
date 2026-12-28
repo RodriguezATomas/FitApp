@@ -58,7 +58,7 @@ export function CalendarToolbar({
                     aria-current={isCurrent ? "page" : undefined}
                     className={classNames(
                       "flex min-h-9 items-center rounded-md px-3 text-sm font-medium",
-                      isCurrent ? "bg-primary text-primary-foreground" : "hover:bg-background",
+                      isCurrent ? "bg-primary text-primary-foreground" : "hover:bg-surface-raised",
                     )}
                   >
                     {calendar.viewLabels[view]}

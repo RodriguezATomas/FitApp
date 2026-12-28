@@ -4,10 +4,16 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { getMessages } from "@/i18n";
 import { getBrowserSupabaseClient } from "@/shared/supabase";
-import { Button, type ButtonVariant } from "@/shared/ui";
+import { Button, Icon, type ButtonVariant } from "@/shared/ui";
 import { LOGIN_PATH } from "../constants";
 
-export function SignOutButton({ variant = "secondary" }: { variant?: ButtonVariant }) {
+export function SignOutButton({
+  variant = "secondary",
+  className,
+}: {
+  variant?: ButtonVariant;
+  className?: string;
+}) {
   const { auth } = getMessages();
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
@@ -22,10 +28,12 @@ export function SignOutButton({ variant = "secondary" }: { variant?: ButtonVaria
   return (
     <Button
       variant={variant}
+      className={className}
       onClick={signOut}
       disabled={isPending}
       aria-busy={isPending || undefined}
     >
+      <Icon name="signOut" className="size-4" />
       {isPending ? auth.signOutPending : auth.signOut}
     </Button>
   );

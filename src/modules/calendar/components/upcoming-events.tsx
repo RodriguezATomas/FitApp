@@ -27,7 +27,7 @@ export function UpcomingEvents({
             <li key={event.id}>
               <Link
                 href={eventDetailPath(event.id)}
-                className="hover:bg-background block rounded-lg p-2"
+                className="hover:bg-surface-raised block rounded-lg p-2"
               >
                 <span className="block font-medium">{event.title}</span>
                 <span className="text-muted text-sm">

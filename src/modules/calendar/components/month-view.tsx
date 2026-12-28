@@ -125,7 +125,7 @@ function MonthAgenda({ weeks, eventsByDay, timeZone, focusedDate }: MonthViewPro
               <li key={event.id}>
                 <Link
                   href={eventDetailPath(event.id)}
-                  className="border-border bg-surface hover:bg-background flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3"
+                  className="border-border bg-surface hover:bg-surface-raised flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3"
                 >
                   <span>
                     <span className="block text-sm font-semibold">

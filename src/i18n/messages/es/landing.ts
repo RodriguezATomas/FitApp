@@ -1,0 +1,100 @@
+export const landing = {
+  navigationLabel: "Secciones de la página",
+  navFeatures: "Funcionalidades",
+  navHowItWorks: "Cómo funciona",
+  navPrivacy: "Privacidad",
+  login: "Iniciar sesión",
+  signup: "Crear cuenta",
+  goToApp: "Ir a mi panel",
+  heroTitleLead: "Organizá tu entrenamiento de forma",
+  heroTitleHighlight: "simple",
+  heroTitleMiddle: ", clara y",
+  heroTitleHighlightEnd: "privada",
+  heroDescription:
+    "Todo lo que necesitás en un solo lugar: rutinas, ejercicios, progreso, calendario y más.",
+  heroSecondaryAction: "Ver funcionalidades",
+  previewLabel: "Vista de ejemplo",
+  previewChartTitle: "Progreso · Press de banca",
+  previewChartValue: "80 kg",
+  previewRoutineTitle: "Rutina de hoy",
+  previewRoutineName: "Tren inferior",
+  featuresTitle: "Todo tu entrenamiento, en una sola app",
+  features: [
+    {
+      icon: "routines",
+      title: "Rutinas",
+      description: "Armá rutinas con series, repeticiones y descansos.",
+    },
+    {
+      icon: "dumbbell",
+      title: "Ejercicios",
+      description: "Tu biblioteca de ejercicios, con video de referencia.",
+    },
+    {
+      icon: "progress",
+      title: "Progreso",
+      description: "Registrá tus cargas y mirá tu evolución en gráficos.",
+    },
+    {
+      icon: "calendar",
+      title: "Calendario",
+      description: "Agendá clases y entrenamientos con recordatorios.",
+    },
+    {
+      icon: "image",
+      title: "Rutinas en papel",
+      description: "Sacale una foto a la rutina del gimnasio y guardala.",
+    },
+    {
+      icon: "sparkles",
+      title: "Asistente",
+      description: "Consultá dudas sobre tu entrenamiento con IA.",
+    },
+  ],
+  handsTitle: "Tu entrenamiento, en tus manos",
+  handsDescription: "Dejá el cuaderno y las notas sueltas: todo queda ordenado y a mano.",
+  handsPoints: [
+    "Panel simple y fácil de usar",
+    "Funciona en el celular y en la computadora",
+    "Tus datos solo los ves vos",
+  ],
+  howItWorksTitle: "Empezá en tres pasos",
+  howItWorksDescription: "Sin configuraciones complicadas.",
+  steps: [
+    {
+      title: "Creá tu cuenta",
+      description: "Registrate con tu correo y confirmalo desde el enlace que te enviamos.",
+    },
+    {
+      title: "Armá tus rutinas",
+      description: "Cargá tus ejercicios y organizalos en rutinas para cada día.",
+    },
+    {
+      title: "Registrá tu progreso",
+      description: "Anotá cada sesión y seguí tu evolución semana a semana.",
+    },
+  ],
+  stepLabel: (step: number) => `Paso ${step}`,
+  privacyTitle: "Tus datos, protegidos",
+  privacyDescription: "La privacidad es parte del diseño de FitApp.",
+  privacyPoints: [
+    {
+      icon: "shield",
+      title: "Datos privados",
+      description: "Cada registro está protegido para que solo tu cuenta pueda leerlo.",
+    },
+    {
+      icon: "lock",
+      title: "Verificación en dos pasos",
+      description: "Sumá un código de tu celular para ingresar con más seguridad.",
+    },
+    {
+      icon: "trash",
+      title: "Vos decidís",
+      description: "Podés ver qué datos guardamos y eliminar tu cuenta cuando quieras.",
+    },
+  ],
+  ctaTitle: "¿Listo para ordenar tu entrenamiento?",
+  ctaDescription: "Creá tu cuenta y empezá hoy mismo.",
+  footerTagline: "Tu entrenamiento, ordenado.",
+} as const;

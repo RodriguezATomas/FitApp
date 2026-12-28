@@ -1,49 +1,37 @@
 @import "tailwindcss";
 
+/* Tema único oscuro con acento lima: la interfaz no cambia con la preferencia del sistema */
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --surface: #ffffff;
-  --muted: #475569;
-  --border: #cbd5e1;
-  --primary: #047857;
-  --primary-hover: #065f46;
-  --primary-foreground: #ffffff;
-  --danger: #b91c1c;
-  --danger-hover: #991b1b;
-  --focus: #2563eb;
-  /* Serie validada con la paleta de dataviz contra la superficie clara */
-  --chart-series: #257de0;
-  --chart-grid: #e2e8f0;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #020617;
-    --foreground: #f1f5f9;
-    --surface: #0f172a;
-    --muted: #94a3b8;
-    --border: #334155;
-    --primary: #34d399;
-    --primary-hover: #6ee7b7;
-    --primary-foreground: #022c22;
-    --danger: #f87171;
-    --danger-hover: #fca5a5;
-    --focus: #60a5fa;
-    --chart-series: #338ced;
-    --chart-grid: #1e293b;
-  }
+  color-scheme: dark;
+  --background: #090c10;
+  --surface: #12161d;
+  --surface-raised: #1a2029;
+  --foreground: #f4f6f8;
+  --muted: #9aa4b2;
+  --border: #252c37;
+  --primary: #a3e635;
+  --primary-hover: #bef264;
+  --primary-foreground: #0b1003;
+  --primary-soft: #a3e6351f;
+  --danger: #f87171;
+  --danger-hover: #fca5a5;
+  --focus: #60a5fa;
+  /* Serie validada con la paleta de dataviz contra la superficie oscura (banda de luminosidad) */
+  --chart-series: #6fb51a;
+  --chart-grid: #232a35;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
   --color-danger: var(--danger);
   --color-danger-hover: var(--danger-hover);
   --color-focus: var(--focus);

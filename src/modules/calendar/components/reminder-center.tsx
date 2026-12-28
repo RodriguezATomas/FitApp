@@ -155,7 +155,7 @@ export function ReminderCenter({
         {today !== null && dueReminders.length > 0 && (
           <section
             aria-labelledby={TITLE_ID}
-            className="mb-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100"
+            className="mb-6 rounded-2xl border border-amber-800 bg-amber-950/60 p-4 text-amber-100"
           >
             <h2 id={TITLE_ID} className="font-semibold">
               {calendar.remindersTitle}
