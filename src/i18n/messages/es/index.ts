@@ -6,6 +6,7 @@ import { assistant } from "./assistant";
 import { auth } from "./auth";
 import { calendar } from "./calendar";
 import { common } from "./common";
+import { landing } from "./landing";
 import { paperRoutines } from "./paper-routines";
 import { progress } from "./progress";
 import { routines } from "./routines";
@@ -19,6 +20,7 @@ export const es = {
   auth,
   calendar,
   common,
+  landing,
   paperRoutines,
   progress,
   routines,

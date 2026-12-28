@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { getMessages } from "@/i18n";
-import { Button } from "@/shared/ui";
+import { Button, Icon } from "@/shared/ui";
 import type { NavigationItem } from "../app-shell.types";
 import { NavLinks } from "./nav-links";
 
@@ -35,13 +35,16 @@ export function MobileMenu({ items, footer }: { items: NavigationItem[]; footer?
         aria-controls={menuId}
         onClick={() => setIsOpen((open) => !open)}
       >
-        {isOpen ? appShell.closeMenu : appShell.openMenu}
+        <Icon name={isOpen ? "close" : "menu"} />
+        <span className="sr-only sm:not-sr-only">
+          {isOpen ? appShell.closeMenu : appShell.openMenu}
+        </span>
       </Button>
       <nav
         id={menuId}
         aria-label={appShell.mainNavigationLabel}
         hidden={!isOpen}
-        className="border-border bg-surface absolute inset-x-0 top-full z-40 border-b p-4 shadow-lg"
+        className="border-border bg-surface absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b p-4 shadow-2xl"
       >
         <NavLinks items={items} orientation="column" />
         {footer && <div className="border-border mt-3 border-t pt-3">{footer}</div>}

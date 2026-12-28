@@ -12,7 +12,7 @@ export function EventLink({ event, timeZone }: { event: CalendarEvent; timeZone:
       href={eventDetailPath(event.id)}
       title={event.title}
       className={classNames(
-        "hover:bg-background block truncate rounded px-1 py-0.5 text-xs",
+        "hover:bg-surface-raised block truncate rounded px-1 py-0.5 text-xs",
         event.status === "cancelled" && "text-muted line-through",
       )}
     >

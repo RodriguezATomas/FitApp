@@ -39,7 +39,4 @@ export const common = {
   configurationErrorTitle: "Falta configurar la aplicación",
   rateLimited:
     "Hiciste demasiadas solicitudes en poco tiempo. Esperá un momento e intentá de nuevo.",
-  landingHeadline: "Tu entrenamiento, ordenado.",
-  landingDescription:
-    "Planificá rutinas, registrá cargas, agendá clases y guardá tus rutinas en papel. Tus datos son privados y solo vos podés verlos.",
 };

@@ -2,13 +2,10 @@ import type { ReactNode } from "react";
 import { classNames } from "@/shared/lib/class-names";
 
 const ALERT_VARIANT_CLASSES = {
-  info: "border-sky-300 bg-sky-50 text-sky-950 dark:border-sky-800 dark:bg-sky-950 dark:text-sky-100",
-  success:
-    "border-emerald-300 bg-emerald-50 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100",
-  warning:
-    "border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100",
-  error:
-    "border-red-300 bg-red-50 text-red-950 dark:border-red-800 dark:bg-red-950 dark:text-red-100",
+  info: "border-sky-800 bg-sky-950/60 text-sky-100",
+  success: "border-primary/40 bg-primary-soft text-lime-100",
+  warning: "border-amber-800 bg-amber-950/60 text-amber-100",
+  error: "border-red-800 bg-red-950/60 text-red-100",
 } as const;
 
 interface AlertProps {
@@ -23,7 +20,7 @@ export function Alert({ variant = "info", title, children, className }: AlertPro
     <div
       role={variant === "error" ? "alert" : "status"}
       className={classNames(
-        "rounded-lg border p-3 text-sm",
+        "rounded-xl border p-3 text-sm",
         ALERT_VARIANT_CLASSES[variant],
         className,
       )}

@@ -5,6 +5,7 @@ export * from "./confirm-dialog";
 export * from "./form-field";
 export * from "./form-error-summary";
 export * from "./form-message";
+export * from "./icons";
 export * from "./layout-blocks";
 export * from "./not-found-content";
 export * from "./password-field";

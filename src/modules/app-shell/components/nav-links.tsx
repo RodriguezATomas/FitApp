@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { classNames } from "@/shared/lib/class-names";
+import { Icon } from "@/shared/ui";
 import type { NavigationItem } from "../app-shell.types";
 
 export function NavLinks({
@@ -23,12 +24,13 @@ export function NavLinks({
               href={item.href}
               aria-current={isCurrent ? "page" : undefined}
               className={classNames(
-                "block rounded-lg px-3 py-2 text-sm font-medium",
+                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
                 isCurrent
-                  ? "bg-primary text-primary-foreground"
-                  : "text-foreground hover:bg-background",
+                  ? "bg-primary text-primary-foreground font-semibold"
+                  : "text-muted hover:bg-surface-raised hover:text-foreground",
               )}
             >
+              {item.icon && <Icon name={item.icon} />}
               {item.label}
             </Link>
           </li>

@@ -44,7 +44,7 @@ export function WeekView({
                     <li key={event.id}>
                       <Link
                         href={eventDetailPath(event.id)}
-                        className="border-border hover:bg-background block rounded-lg border p-2 text-sm"
+                        className="border-border hover:bg-surface-raised block rounded-lg border p-2 text-sm"
                       >
                         <span className="block font-semibold">
                           {formatTimeRange(event.startsAt, event.endsAt, timeZone)}

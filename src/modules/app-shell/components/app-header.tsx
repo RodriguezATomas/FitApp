@@ -1,29 +1,26 @@
 import Link from "next/link";
 import { getMessages } from "@/i18n";
 import { DEFAULT_AUTHENTICATED_PATH, SignOutButton } from "@/modules/auth";
-import { ACCOUNT_PATH } from "@/modules/profile";
-import { getNavigationItems } from "../navigation";
+import { BrandLogo } from "@/shared/ui";
+import { getAccountNavigationItem, getNavigationItems } from "../navigation";
 import { MobileMenu } from "./mobile-menu";
-import { NavLinks } from "./nav-links";
 
+// En pantallas grandes la navegación vive en la barra lateral; esta barra es para celulares.
 export function AppHeader() {
-  const { account, appShell, common } = getMessages();
-  const items = [...getNavigationItems(), { href: ACCOUNT_PATH, label: account.navLabel }];
+  const { common } = getMessages();
+  const items = [...getNavigationItems(), getAccountNavigationItem()];
   return (
-    <header className="border-border bg-surface relative border-b">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href={DEFAULT_AUTHENTICATED_PATH} className="text-primary text-lg font-bold">
-          {common.appName}
+    <header className="border-border bg-surface/95 sticky top-0 z-30 border-b backdrop-blur lg:hidden">
+      <div className="flex w-full items-center justify-between gap-4 px-4 py-3">
+        <Link href={DEFAULT_AUTHENTICATED_PATH} aria-label={common.appName}>
+          <BrandLogo label={common.appName} />
         </Link>
-        <nav aria-label={appShell.mainNavigationLabel} className="hidden lg:block">
-          <NavLinks items={items} orientation="row" />
-        </nav>
-        <div className="flex items-center gap-2">
-          <MobileMenu items={items} footer={<SignOutButton variant="ghost" />} />
-          <div className="hidden lg:block">
-            <SignOutButton variant="ghost" />
-          </div>
-        </div>
+        <MobileMenu
+          items={items}
+          footer={
+            <SignOutButton variant="ghost" className="text-muted w-full justify-start px-3" />
+          }
+        />
       </div>
     </header>
   );
